@@ -1,0 +1,17 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/"
+  to = "/Apresentacao_Politicas_Espaciais_v2.html"
+  status = 200
+
+[[redirects]]
+  from = "/flipbook_stage.js"
+  to = "/flipbook_stage2.js"
+  status = 200
+
+[[redirects]]
+  from = "/flipbook_stage.css"
+  to = "/flipbook_stage2.css"
+  status = 200
