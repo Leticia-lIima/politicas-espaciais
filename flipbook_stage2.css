@@ -1,0 +1,450 @@
+/*
+ * flipbook_stage.css — shadow-DOM stylesheet for <book-stage>.
+ *
+ * Loaded by flipbook_stage.js via <link rel="stylesheet"> inside the
+ * shadow root. Must live next to flipbook_stage.js (the link uses a
+ * relative path). copy_starter_component auto-pairs the two files so
+ * authors get both when they ask for the JS one.
+ *
+ * Timing values (durations / easings) are hardcoded here AND in JS as
+ * constants — the JS uses them for setTimeout fallbacks when
+ * transitionend doesn't fire. If you change FLIP_MS (900) or
+ * COVER_OPEN_MS (800) in this file, update the matching constants in
+ * flipbook_stage.js. 
+ * fallbacks via setTimeout 
+ */
+
+:host {
+  position: fixed;
+  inset: 0;
+  display: block;
+  background: var(--book-stage-bg, #1a1716);
+  color: var(--book-stage-fg, #f4ece1);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue",
+               Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide chrome until fonts ready (JS removes the attribute after
+   document.fonts.ready or a 2s cap). */
+:host([data-fonts-pending]) .stage,
+:host([data-fonts-pending]) .controls,
+:host([data-fonts-pending]) .toc-button { opacity: 0; pointer-events: none; }
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2400px;
+}
+
+.canvas {
+  position: relative;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  /* .stage uses flex centering; without flex-shrink:0 the canvas's 1920px
+     inline width is clamped to stage width on narrow viewports, defeating
+     the explicit width and the _refit scale math. */
+  flex-shrink: 0;
+}
+
+/* One-shot transition gate for cover-open/close. JS sets
+   data-pose-transitioning before toggling _isClosed and removes it after
+   COVER_OPEN_MS so the canvas smoothly rescales + repositions alongside
+   the static-layer opacity fade. Resize never sets the attr → instant.
+   800 = COVER_OPEN_MS in flipbook_stage.js. */
+.canvas[data-pose-transitioning] {
+  transition: transform 800ms cubic-bezier(0.4, 0.0, 0.2, 1.0);
+}
+
+/* Static page beneath the flipping sheet. */
+.static-left,
+.static-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  background: var(--book-page-bg, #fdf8ee);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.05);
+}
+.static-left  { left: 0;    border-right: 1px solid rgba(0,0,0,0.08); }
+.static-right { right: 0;   border-left:  1px solid rgba(0,0,0,0.06); }
+
+.spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 16px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.18) 0%,
+    rgba(0,0,0,0.04) 35%,
+    rgba(0,0,0,0.0)  50%,
+    rgba(0,0,0,0.04) 65%,
+    rgba(0,0,0,0.18) 100%
+  );
+  pointer-events: none;
+  z-index: 50;
+}
+
+.sheet {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  /* 900 = FLIP_MS in flipbook_stage.js */
+  transition: transform 900ms cubic-bezier(0.5, 0.0, 0.3, 1.0);
+  backface-visibility: hidden;
+}
+.sheet.flipped {
+  transform: rotateY(-180deg);
+}
+.sheet.flipping {
+  z-index: 1000;
+}
+.sheet.flipping .face {
+  will-change: transform;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  background: var(--book-page-bg, #fdf8ee);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.05);
+}
+.face.front { transform: rotateY(0deg); }
+.face.back  { transform: rotateY(180deg); }
+.face.front { border-left: 1px solid rgba(0,0,0,0.06); }
+.face.back  { border-right: 1px solid rgba(0,0,0,0.08); }
+
+/* Page-curl gradient — opacity-only during flip; no box-shadow blur. */
+.face::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  pointer-events: none;
+  opacity: 0;
+  /* 450 = FLIP_MS / 2 */
+  transition: opacity 450ms ease-out;
+}
+.face.front::after {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0,0,0,0.18) 0%,
+    rgba(0,0,0,0.06) 50%,
+    rgba(0,0,0,0)    100%
+  );
+}
+.face.back::after {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    rgba(0,0,0,0.18) 0%,
+    rgba(0,0,0,0.06) 50%,
+    rgba(0,0,0,0)    100%
+  );
+}
+.sheet.flipping .face::after { opacity: 1; }
+
+/* Off-screen pages skip paint via content-visibility. */
+.page-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.page-wrap[data-offscreen] {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 1px;
+}
+
+::slotted(book-page) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* data-initializing suppresses transitions on the first paint so the
+   canvas doesn't animate from identity → fit-scale. */
+:host([data-initializing]) .canvas .static-left, /* Uso do Shadow DOM */ 
+:host([data-initializing]) .canvas .static-right,
+:host([data-initializing]) .canvas .spine,
+:host([data-initializing]) .canvas[data-pose-transitioning] {
+  transition: none !important;
+}
+
+/* data-snapping suppresses sheet transitions during long-distance
+   goto() and close() so 10 sheets don't all flip at once. */
+:host([data-snapping]) .sheet,
+:host([data-snapping]) .sheet .face,
+:host([data-snapping]) .sheet .face::after {
+  transition: none !important;
+}
+
+/* Closed state hides the static left page + spine so only the cover
+   shows. Canvas transform itself is set inline by _applyClosedPose(). */
+.canvas[data-closed] .static-left,
+.canvas[data-closed] .static-right,
+.canvas[data-closed] .spine {
+  opacity: 0;
+  /* 800 = COVER_OPEN_MS in flipbook_stage.js */
+  transition: opacity 800ms cubic-bezier(0.4, 0.0, 0.2, 1.0);
+}
+.canvas:not([data-closed]) .static-left,
+.canvas:not([data-closed]) .static-right,
+.canvas:not([data-closed]) .spine {
+  opacity: 1;
+  transition: opacity 800ms cubic-bezier(0.4, 0.0, 0.2, 1.0);
+}
+
+.controls {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 22px;
+  background: rgba(28, 25, 23, 0.72);
+  color: #fdf8ee;
+  border-radius: 999px;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.32);
+  transition: opacity 240ms ease-out;
+  z-index: 200;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.controls[hidden] { display: none; }
+.controls[data-idle] { opacity: 0; pointer-events: none; }
+
+.controls button {
+  all: unset;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: inherit;
+  font-size: 14px;
+  transition: background 160ms ease-out;
+}
+.controls button:hover { background: rgba(255,255,255,0.08); }
+.controls button:focus-visible { outline: 2px solid #f0c97a; outline-offset: 2px; }
+.controls button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.page-counter {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  min-width: 70px;
+  text-align: center;
+}
+
+.toc-button {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(28, 25, 23, 0.72);
+  color: #fdf8ee;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+  transition: background 160ms ease-out, transform 160ms ease-out;
+  z-index: 220;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.toc-button:hover { background: rgba(56, 50, 46, 0.85); transform: scale(1.04); }
+.toc-button:focus-visible { outline: 2px solid #f0c97a; outline-offset: 2px; }
+.toc-button svg { width: 18px; height: 18px; display: block; }
+
+.toc-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  /* 280 = TOC_PANEL_WIDTH in flipbook_stage.js */
+  width: 280px;
+  background: rgba(20, 18, 17, 0.94);
+  color: #f4ece1;
+  transform: translateX(100%);
+  transition: transform 280ms cubic-bezier(0.4, 0.0, 0.2, 1.0);
+  box-shadow: -8px 0 28px rgba(0,0,0,0.4);
+  z-index: 240;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.toc-panel[data-open] { transform: translateX(0); }
+.toc-header {
+  padding: 18px 20px 12px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 236, 225, 0.7);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.toc-close {
+  all: unset;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: inherit;
+}
+.toc-close:hover { background: rgba(255,255,255,0.08); }
+.toc-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0 16px;
+}
+.toc-item {
+  all: unset;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 28px 60px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  width: 100%;
+  box-sizing: border-box;
+  color: inherit;
+  font-size: 13px;
+  transition: background 140ms ease-out;
+}
+.toc-item:hover { background: rgba(255,255,255,0.06); }
+.toc-item[data-active] { background: rgba(240, 201, 122, 0.14); }
+.toc-item:focus-visible { outline: 2px solid #f0c97a; outline-offset: -2px; }
+.toc-num {
+  font-variant-numeric: tabular-nums;
+  color: rgba(244, 236, 225, 0.55);
+  font-size: 12px;
+}
+.toc-thumb {
+  width: 60px;
+  height: 38px;
+  background: #2a2522;
+  border-radius: 3px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: rgba(244, 236, 225, 0.3);
+  font-size: 10px;
+}
+.toc-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.toc-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Tab-hidden pauses all CSS animations (Page Visibility API). */
+:host([data-tab-hidden]) * ,
+:host([data-tab-hidden]) *::before,
+:host([data-tab-hidden]) *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet { transition: none; }
+  .canvas[data-closed],
+  .canvas:not([data-closed]),
+  .canvas[data-pose-transitioning] { transition: none; }
+  .face::after { display: none; }
+}
+
+/* Print / publishing extras (bleed, crop marks, gutter, safe-margin
+   overlay) all live in the light-DOM print stylesheet emitted by
+   `printStylesheet()` in flipbook_stage.js — the host hides itself
+   and book-page clones render in a sibling .book-stage-print-pages
+   container. Nothing in shadow DOM needs to participate. */
+
+   /* =========================
+   ZOOM CONTROLS
+   ========================= */
+
+.zoom-controls {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+
+  background: rgba(20, 20, 24, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+
+.zoom-controls button {
+  height: 34px;
+  min-width: 34px;
+  padding: 0 9px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: transparent;
+  color: #fff;
+
+  font-family: inherit;
+  font-size: 18px;
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    opacity 150ms ease;
+}
+
+.zoom-controls button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.zoom-controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.zoom-controls .zoom-reset {
+  min-width: 58px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}

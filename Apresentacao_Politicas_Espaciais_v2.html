@@ -1,0 +1,1788 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Políticas espaciais, capacidades e autonomia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@500;600;700&display=swap">
+    <style>
+        book-stage:not(:defined) { visibility: hidden; }
+        :root {
+            --ink: #13161d; --paper: #f3f0e9; --flame: #e8590c; --sky: #090a0a; --mute: #837e72;
+            --rule: rgba(19,22,29,.16); --ruleD: rgba(243,240,233,.2);
+            --disp: 'Bricolage Grotesque', sans-serif; --serif: 'Newsreader', Georgia, serif; --mono: 'JetBrains Mono', monospace;
+        }
+        @supports (color:oklch(0.66 0.18 42)) {
+            :root { --flame: oklch(0.66 0.18 42); --sky: oklch(0.66 0.12 235); }
+        }
+        body { background: #0c0e12; margin: 0; }
+        book-page { background: var(--paper); color: var(--ink); font-family: var(--serif); overflow: hidden; }
+        .pg { position: absolute; inset: 0; padding: 52px 56px 70px; box-sizing: border-box; display: flex; flex-direction: column; }
+        .pg * { box-sizing: border-box; }
+        .pg.dark { background: var(--ink); color: var(--paper); }
+        .pg.flame { background: var(--flame); color: var(--ink); }
+        p { margin: 0 0 .7em; text-wrap: pretty; }
+        .kicker { font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--flame); }
+        .flame .kicker { color: var(--ink); }
+        .h1 { font: 800 60px/.92 var(--disp); letter-spacing: -.03em; margin: 14px 0 0; text-wrap: balance; }
+        .h2 { font: 700 34px/1 var(--disp); letter-spacing: -.02em; margin: 12px 0 0; text-wrap: balance; }
+        .h3 { font: 700 16px/1.15 var(--disp); margin: 0 0 5px; }
+        .dek { font: italic 400 18px/1.35 var(--serif); margin: 14px 0 0; opacity: .85; text-wrap: pretty; }
+        .body { font-size: 13.5px; line-height: 1.55; }
+        .folio { position: absolute; left: 56px; right: 56px; bottom: 26px; display: flex; justify-content: space-between; font: 500 9.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); border-top: 1px solid var(--rule); padding-top: 9px; }
+        .dark .folio { border-color: var(--ruleD); color: rgba(243,240,233,.5); }
+        .flame .folio { border-color: rgba(19,22,29,.3); color: rgba(19,22,29,.7); }
+        .rule { height: 1px; background: var(--rule); margin: 16px 0; }
+        .dark .rule { background: var(--ruleD); }
+        .src { font: 400 9.5px/1.45 var(--mono); color: var(--mute); margin-top: 8px; }
+        .dark .src { color: rgba(243,240,233,.55); }
+        .label { font: 600 10px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin-bottom: 8px; }
+        .dark .label { color: rgba(243,240,233,.6); }
+        .grow { flex: 1; }
+        .row { display: flex; gap: 24px; }
+        .row > * { flex: 1; min-width: 0; }
+        .mt { margin-top: 18px; }
+        .big { font: 800 50px/.9 var(--disp); letter-spacing: -.03em; }
+        .big small { font-size: .4em; font-weight: 600; margin-left: 3px; letter-spacing: 0; }
+        .stat { border-top: 2px solid currentColor; padding-top: 8px; }
+        .stat .cap { font: 400 12.5px/1.4 var(--serif); margin-top: 7px; opacity: .85; }
+        .caveat { border-top: 1px solid currentColor; padding-top: 10px; font: 400 12px/1.45 var(--serif); }
+        .caveat b { font: 600 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 6px; color: var(--flame); }
+        .flame .caveat b { color: var(--ink); }
+        .pull { font: 600 26px/1.15 var(--disp); letter-spacing: -.02em; text-wrap: balance; }
+        .pull em { font-style: normal; color: var(--flame); }
+        .card { border-top: 2px solid currentColor; padding-top: 8px; font: 400 12px/1.4 var(--serif); }
+        .card .h3 { font-size: 15px; }
+        .card small { display: block; font: 500 9.5px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-bottom: 4px; }
+        .dark .card small { color: rgba(243,240,233,.55); }
+        .card.br { border-color: var(--flame); }
+        .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+        .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 20px; }
+        .hb { display: flex; flex-direction: column; gap: 8px; }
+        .hb-row { display: grid; grid-template-columns: var(--lw, 170px) 1fr 74px; align-items: center; gap: 10px; font: 400 12px/1.2 var(--serif); }
+        .hb-t { height: 18px; position: relative; background: rgba(19,22,29,.07); }
+        .dark .hb-t { background: rgba(243,240,233,.08); }
+        .hb-t i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); }
+        .dark .hb-t i { background: var(--paper); }
+        .hb-t i.f { background: var(--flame) !important; }
+        .hb-t i.h { background: repeating-linear-gradient(135deg, var(--flame) 0 3px, transparent 3px 6px) !important; outline: 1.5px solid var(--flame); outline-offset: -1.5px; }
+        .hb-v { font: 600 11.5px/1 var(--mono); text-align: right; }
+        .vb { display: flex; align-items: stretch; gap: 8px; height: 200px; padding-top: 20px; }
+        .vb-c { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+        .vb-bar { flex: 1; width: 100%; position: relative; border-bottom: 1px solid currentColor; }
+        .vb-bar i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ink); }
+        .dark .vb-bar i { background: var(--paper); }
+        .vb-bar i.f { background: var(--flame) !important; }
+        .vb-bar i b { position: absolute; top: -17px; left: -6px; right: -6px; text-align: center; font: 600 10.5px/1 var(--mono); white-space: nowrap; }
+        .vb-x { font: 500 10px/1.2 var(--mono); margin-top: 6px; color: var(--mute); }
+        .dark .vb-x { color: rgba(243,240,233,.55); }
+        .m { display: flex; align-items: center; justify-content: center; font: 700 12px/1 var(--mono); min-height: 24px; }
+        .m.C { background: var(--ink); color: var(--paper); }
+        .m.P { background: var(--flame); color: var(--ink); }
+        .m.D { box-shadow: inset 0 0 0 2px var(--flame); color: var(--flame); }
+        .m.N { background: transparent; color: var(--mute); box-shadow: inset 0 0 0 1.5px var(--mute); }
+        .m.I { background: repeating-linear-gradient(135deg, rgba(19,22,29,.22) 0 2px, transparent 2px 6px); color: var(--mute); }
+        .dark .m.C { background: var(--paper); color: var(--ink); }
+        .dark .m.N { color: rgba(243,240,233,.55); box-shadow: inset 0 0 0 1.5px rgba(243,240,233,.4); }
+        .dark .m.I { background: repeating-linear-gradient(135deg, rgba(243,240,233,.28) 0 2px, transparent 2px 6px); color: rgba(243,240,233,.6); }
+        .mx { display: grid; grid-template-columns: 92px repeat(8, 1fr); gap: 4px; align-items: stretch; }
+        .mx .m { min-height: 46px; font-size: 14px; }
+        .mx .hd { font: 500 8.5px/1.2 var(--mono); letter-spacing: .03em; text-transform: uppercase; color: rgba(243,240,233,.6); align-self: end; padding-bottom: 4px; }
+        .mx .nm { font: 700 15px/1 var(--disp); align-self: center; }
+        .mx .me { box-shadow: 0 0 0 2px var(--flame); outline-offset: 0; }
+        .lg { display: flex; flex-wrap: wrap; gap: 14px; font: 500 10px/1 var(--mono); margin-top: 14px; }
+        .lg span { display: inline-flex; align-items: center; gap: 6px; }
+        .lg .m { width: 20px; min-height: 20px; font-size: 10px; }
+        .sb { display: grid; grid-template-columns: 100px 1fr 80px; gap: 10px; align-items: center; margin-bottom: 9px; }
+        .sb .bar { display: flex; gap: 2px; }
+        .sb .bar .m { min-height: 24px; }
+        .sb .nm { font: 700 14px/1 var(--disp); }
+        .sb .tx { font: 500 10.5px/1 var(--mono); text-align: right; color: var(--mute); }
+        .tl { position: relative; padding-left: 24px; }
+        .tl:before { content: ""; position: absolute; left: 5px; top: 4px; bottom: 4px; width: 1.5px; background: currentColor; opacity: .25; }
+        .tl-i { position: relative; margin-bottom: 10px; }
+        .tl-i:before { content: ""; position: absolute; left: -24px; top: 3px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px currentColor; }
+        .dark .tl-i:before { background: var(--ink); }
+        .tl-i.hot:before { background: var(--flame); box-shadow: none; }
+        .tl-y { font: 700 12px/1 var(--mono); color: var(--flame); display: block; margin-bottom: 3px; }
+        .tl-t { font: 400 12.5px/1.4 var(--serif); }
+        .tb { width: 100%; border-collapse: collapse; font: 400 12px/1.35 var(--serif); }
+        .tb th { font: 600 9.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; text-align: left; color: var(--mute); padding: 0 8px 7px 0; border-bottom: 1.5px solid currentColor; }
+        .tb td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+        .dark .tb td { border-color: var(--ruleD); }
+        .tb td:first-child { font-weight: 600; }
+        .tb td.n { font: 600 11.5px/1.35 var(--mono); white-space: nowrap; }
+        .chip { display: inline-block; font: 600 9.5px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 5px 7px; margin: 0 4px 4px 0; }
+        .chip.br { background: var(--ink); color: var(--paper); }
+        .dark .chip.br { background: var(--paper); color: var(--ink); }
+        .chip.ext { box-shadow: inset 0 0 0 1.5px var(--flame); color: var(--flame); }
+        .chip.no { background: repeating-linear-gradient(135deg, rgba(19,22,29,.2) 0 2px, transparent 2px 5px); }
+        .chip.f { background: var(--flame); color: var(--ink); }
+        .chk { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; font: 400 13px/1.3 var(--serif); border-top: 1px solid currentColor; }
+        .chk > * { padding: 7px 0; border-bottom: 1px solid var(--rule); }
+        .chk > span:nth-child(even) { text-align: right; }
+
+        /* ===== Extensões: gráficos e fichas ===== */
+        :root { --blue: #3b7ea1; }
+        @supports (color:oklch(0.55 0.1 235)) { :root { --blue: oklch(0.55 0.1 235); } }
+        .k0 { --c: var(--ink); } .k1 { --c: var(--flame); } .k2 { --c: var(--blue); }
+        .k3 { --c: var(--mute); } .k4 { --c: #b9b4a6; } .k5 { --c: #d8d3c5; }
+        .dark .k0 { --c: var(--paper); } .dark .k4 { --c: #5a5750; } .dark .k5 { --c: #3a3a3a; }
+        .hb-row { grid-template-columns: var(--lw, 170px) 1fr var(--vw, 74px); }
+        .hb-t i.k1, .hb-t i.k2, .hb-t i.k3 { background: var(--c) !important; }
+        .hb-t i.h { background: repeating-linear-gradient(135deg, var(--flame) 0 3px, transparent 3px 6px) !important; outline: 1.5px solid var(--flame); outline-offset: -1.5px; }
+        .vb-bar i.h { background: repeating-linear-gradient(135deg, var(--flame) 0 3px, transparent 3px 6px) !important; outline: 1.5px solid var(--flame); outline-offset: -1.5px; }
+        .vb-bar i.g { background: var(--mute) !important; }
+        .vb-bar i b { font-size: 9.5px; }
+        .ch { display: block; width: 100%; height: auto; overflow: visible; }
+        .ch text { font: 500 9.5px var(--mono); fill: currentColor; }
+        .ch .tt { font: 600 10px var(--mono); }
+        .ch .ln { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+        .dark .ch .ln { stroke: var(--paper); }
+        .ch .lf { fill: none; stroke: var(--flame); stroke-width: 2; stroke-linejoin: round; }
+        .ch .dsh { stroke-dasharray: 4 4; }
+        .ch .dot { fill: var(--ink); } .dark .ch .dot { fill: var(--paper); }
+        .ch .dotf { fill: var(--flame); }
+        .ch .dotb { fill: var(--blue); }
+        .ch .hol { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; } .dark .ch .hol { fill: var(--ink); stroke: var(--paper); }
+        .ch .holf { fill: var(--paper); stroke: var(--flame); stroke-width: 1.8; } .dark .ch .holf { fill: var(--ink); }
+        .ch .gl { stroke: currentColor; stroke-opacity: .14; stroke-width: 1; }
+        .ch .ax { stroke: currentColor; stroke-opacity: .4; stroke-width: 1; }
+        .ch .mu { fill: var(--mute); } .dark .ch .mu { fill: rgba(243,240,233,.55); }
+        .ch .fl { fill: var(--flame); }
+        .ch .seg { fill: none; stroke: var(--c); }
+        .ch .bar { fill: var(--c); }
+        .ch .nm { font: 700 12px var(--disp); }
+        .ch .fa { fill: var(--flame); }
+        .sw { display: inline-block; width: 10px; height: 10px; margin-right: 6px; background: var(--c); vertical-align: -1px; }
+        .lgd { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 500 10px/1.2 var(--mono); margin-top: 8px; }
+        .stk { display: flex; gap: 2px; margin: 6px 0 4px; }
+        .stk > div { background: var(--c); min-height: 28px; display: flex; align-items: center; justify-content: center; font: 600 10.5px/1 var(--mono); color: var(--paper); overflow: hidden; white-space: nowrap; }
+        .stk.sm > div { min-height: 22px; }
+        .chip { white-space: nowrap; }
+        .stk > div.k1 { color: var(--ink); } .dark .stk > div { color: var(--ink); } .dark .stk > div.k2 { color: var(--ink); }
+        .stk > div.h { background: repeating-linear-gradient(135deg, var(--flame) 0 3px, transparent 3px 6px); outline: 1.5px solid var(--flame); outline-offset: -1.5px; color: var(--flame); }
+        .kg { display: grid; gap: 14px 18px; }
+        .kg.c2 { grid-template-columns: repeat(2, 1fr); } .kg.c3 { grid-template-columns: repeat(3, 1fr); } .kg.c4 { grid-template-columns: repeat(4, 1fr); }
+        .kp { border-top: 2px solid currentColor; padding-top: 7px; }
+        .kp b { display: block; font: 800 27px/1 var(--disp); letter-spacing: -.02em; }
+        .kp b small { font-size: .45em; font-weight: 600; margin-left: 3px; letter-spacing: 0; }
+        .kp span { display: block; font: 400 11.5px/1.35 var(--serif); margin-top: 5px; opacity: .85; }
+        .kp.br { border-color: var(--flame); }
+        .cs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+        .cs .hd { font: 500 8px/1.15 var(--mono); letter-spacing: .02em; text-transform: uppercase; color: var(--mute); align-self: end; padding-bottom: 2px; text-align: center; }
+        .dark .cs .hd { color: rgba(243,240,233,.6); }
+        .cs .m { min-height: 30px; font-size: 13px; }
+        .sub { font: 600 10px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0 0 4px; }
+        .sub em { font-style: normal; color: var(--flame); }
+        .note { font: 400 11.5px/1.4 var(--serif); }
+        .note b { font-weight: 700; }
+        .tb.s td, .tb.s th { font-size: 11px; }
+        .tb td.c { text-align: center; }
+        .wf { display: grid; grid-template-columns: 96px 1fr; gap: 6px 10px; align-items: center; font: 400 12px/1.2 var(--serif); }
+        .tight { margin: 0; }
+        .mt8 { margin-top: 8px; } .mt12 { margin-top: 12px; } .mt14 { margin-top: 14px; }
+        .rule.s { margin: 12px 0; }
+        .dots { display: flex; gap: 6px; align-items: center; }
+        .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); display: inline-block; }
+        .dark .dots i { background: var(--paper); }
+        .dots i.x { background: transparent; box-shadow: inset 0 0 0 2px var(--flame); }
+        .dots i.h { background: transparent; box-shadow: inset 0 0 0 1.5px var(--mute); }
+        .pg:not(.dark) .mx .hd { color: var(--mute); }
+
+        .dmx { display: flex; flex-direction: column; gap: 9px; }
+        .dm { display: grid; grid-template-columns: 150px 1fr 130px; gap: 12px; align-items: center; }
+        .dm .nm { font: 700 15px/1.05 var(--disp); }
+        .dm .tx { font: 500 10px/1.3 var(--mono); color: var(--mute); text-align: right; }
+        .dark .dm .tx { color: rgba(243,240,233,.6); }
+        .tl10 { display: flex; gap: 4px; }
+        .tl10 .m { flex: 1; min-height: 30px; font-size: 12px; font-style: normal; }
+        .m.me { outline: 2px solid var(--flame); outline-offset: 1px; }
+        .tb tr.me td { background: rgba(232,89,12,.09); }
+        .dark .tb tr.me td { background: rgba(232,89,12,.18); }
+        .dark .tb td.n { color: inherit; }
+    </style>
+</head>
+<body>
+    <book-stage paper-size="A4"> 
+        <!-- Página 01: Capa -->
+        <book-page data-cover data-label="Capa">
+            <div class="pg dark">
+                <div class="kicker">Estudo comparativo internacional</div>
+                <h1 class="h1" style="font-size:78px;margin-top:22px">Políticas espaciais, capacidades e autonomia</h1>
+                <p class="dek" style="max-width:520px">Análise comparativa de trajetórias, instituições, financiamento e resultados de dez programas espaciais nacionais — e o posicionamento do Brasil.</p>
+                <div class="grow"></div>
+                <div class="g3" style="margin-bottom:24px">
+                    <div class="stat"><div class="big">10<small>países</small></div></div>
+                    <div class="stat"><div class="big">8<small>domínios</small></div></div>
+                    <div class="stat"><div class="big">5<small>categorias</small></div></div>
+                </div>
+                <div class="label">Agência Espacial Brasileira</div>
+            </div>
+        </book-page>
+
+        <!-- Página 02: Como ler -->
+<book-page data-label="Como ler">
+    <div class="pg">
+        <div class="kicker">Nota metodológica</div>
+        <h2 class="h2">Como ler a comparação</h2>
+        <p class="dek">O estudo distingue o que um país declara, o que desenvolve e o que demonstra ser capaz de realizar. A comparação apoia-se em evidências documentais, contexto institucional e o período de análise (28 out. – 3 nov. 2026).</p>
+
+        <div class="mt">
+            <table class="tb">
+                <thead>
+                    <tr><th>Regra</th><th>Como se aplica</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Meta não é resultado</td>
+                        <td>Objetivos, anúncios e projetos em desenvolvimento não contam como capacidades operacionais demonstradas. Diferenciam-se planejamento, execução e resultados verificados.</td>
+                    </tr>
+                    <tr>
+                        <td>Orçamento exige contexto</td>
+                        <td>Todo valor é identificado por ano, moeda, órgão, abrangência e estágio orçamentário. Só se comparam números quando escopos e períodos são compatíveis.</td>
+                    </tr>
+                    <tr>
+                        <td>Evidência exige contexto</td>
+                        <td>Ausência de informação pública não prova ausência de capacidade. A classificação considera disponibilidade, qualidade e abrangência das fontes.</td>
+                    </tr>
+                    <tr>
+                        <td>Autonomia ≠ operação</td>
+                        <td>Operar um sistema ou participar de missão internacional não equivale a domínio da cadeia tecnológica. Capacidade e autonomia são avaliadas separadamente.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="label">Classificação das capacidades nacionais</div>
+        <p class="body mt">As categorias são aplicadas a cada domínio ou etapa da cadeia espacial analisada — não ao país como um todo. A matriz resultante é qualitativa e preliminar; serve a leitura comparativa, não a ranking ou índice sintético.</p>
+
+
+        <div class="lg">
+            <span><i class="m C">C</i>Consolidada</span>
+            <span><i class="m P">P</i>Parcial</span>
+            <span><i class="m D">D</i>Em desenvolvimento</span>
+            <span><i class="m N">N</i>Não demonstrada</span>
+            <span><i class="m I">I</i>Indeterminada</span>
+        </div>
+
+
+        <div class="g2 mt body">
+            <p><b>Consolidada:</b> capacidade demonstrada por resultados recorrentes, continuidade operacional e domínio institucionalizado das atividades analisadas.</p>
+            <p><b>Parcial:</b> capacidade comprovada, mas limitada a determinadas etapas, aplicações, componentes ou níveis de domínio nacional.</p>
+            <p><b>Em desenvolvimento:</b> existem programas, projetos ou atividades concretas, mas ainda não há evidência suficiente de operação consolidada.</p>
+            <p><b>Não demonstrada:</b> após consulta a fontes pertinentes e suficientes, não foram identificadas evidências que comprovem a capacidade no domínio analisado.</p>
+            <p><b>Indeterminada:</b> a documentação disponível é insuficiente, inconclusiva ou contraditória para sustentar uma classificação segura.</p>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="label">Capacidade tecnológica e autonomia</div>
+        <div class="g2 mt body">
+            <p><b>Capacidade tecnológica</b> corresponde à aptidão para desenvolver, produzir, integrar, testar, operar e manter sistemas e serviços espaciais.</p>
+            <p><b>Autonomia</b> expressa o grau de controle nacional sobre conhecimentos, tecnologias críticas, infraestrutura, componentes, processos produtivos e decisões estratégicas.</p>
+        </div>
+
+        
+        <div class="caveat mt">
+            <b>Limites da classificação</b> Avaliação qualitativa preliminar das capacidades espaciais demonstradas, por domínio tecnológico. A matriz não constitui o índice Spacepower do ESPI, nem mensura diretamente autonomia tecnológica ou política. As classificações devem ser interpretadas à luz dos critérios adotados, das evidências disponíveis e do período de referência.
+        </div>
+
+
+        <div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Como ler</span><span>02</span></div>
+    </div>
+</book-page>
+
+        <!-- Página 03: Os dez casos -->
+<book-page data-label="Os dez casos">
+    <div class="pg">
+        <div class="kicker">Escopo da comparação</div>
+        <h2 class="h2">Dez ecossistemas espaciais em perspectiva</h2>
+        <p class="dek">A organização do setor espacial varia entre os países: competências de formulação, coordenação, desenvolvimento tecnológico, operação e produção podem estar concentradas ou distribuídas entre diferentes instituições.</p>
+
+        <div class="g2 mt" style="gap:20px 24px">
+
+            <div class="card br">
+                <small>AEB · SINDAE · INPE · DCTA</small>
+                <div class="h3">Brasil</div>
+                Coordenação federal por sistema interinstitucional, com execução distribuída entre órgãos públicos, instituições de pesquisa e setor produtivo.
+            </div>
+
+            <div class="card">
+                <small>NASA · Departamento de Comércio · Defesa</small>
+                <div class="h3">Estados Unidos</div>
+                Governança interagências, com programas civis, militares e científicos e participação expressiva de empresas privadas.
+            </div>
+
+            <div class="card">
+                <small>CNSA · CMSA · organizações estatais</small>
+                <div class="h3">China</div>
+                Governança estatal estratégica, com diferentes órgãos públicos e empresas estatais envolvidos nas atividades espaciais.
+            </div>
+
+            <div class="card">
+                <small>Roscosmos · estruturas de defesa</small>
+                <div class="h3">Rússia</div>
+                Forte centralização estatal, com participação de estruturas civis e militares no desenvolvimento e na operação espacial.
+            </div>
+
+            <div class="card">
+                <small>JAXA · Gabinete do Governo · ministérios</small>
+                <div class="h3">Japão</div>
+                Coordenação governamental articulada com agência de pesquisa e desenvolvimento, universidades e indústria.
+            </div>
+
+            <div class="card">
+                <small>Departamento do Espaço · ISRO · IN-SPACe · NSIL</small>
+                <div class="h3">Índia</div>
+                Estrutura liderada pelo Estado, com separação de funções institucionais e ampliação da participação privada.
+            </div>
+
+            <div class="card">
+                <small>KASA · institutos de pesquisa · indústria</small>
+                <div class="h3">Coreia do Sul</div>
+                Agência espacial central criada em 2024, em processo de consolidação da coordenação nacional do setor.
+            </div>
+
+            <div class="card">
+                <small>CSA · governo federal · indústria</small>
+                <div class="h3">Canadá</div>
+                Coordenação federal articulada com universidades, empresas e parceiros nacionais e internacionais.
+            </div>
+
+            <div class="card">
+                <small>ASA · CSIRO · indústria</small>
+                <div class="h3">Austrália</div>
+                Agência coordenadora e formuladora de políticas, com execução distribuída entre instituições de pesquisa e setor privado.
+            </div>
+
+            <div class="card">
+                <small>ISA · Ministério da Defesa · indústria</small>
+                <div class="h3">Israel</div>
+                Ecossistema que articula pesquisa civil, capacidades de defesa e indústria tecnológica.
+            </div>
+
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="label">O que observar em cada arranjo</div>
+        <div class="g2 mt body">
+            <p><b>Governança:</b> quem formula as políticas, estabelece prioridades e coordena os atores do setor?</p>
+            <p><b>Execução:</b> quem desenvolve, fabrica, integra, lança, opera e mantém os sistemas espaciais?</p>
+        </div>
+
+        <div class="caveat mt">
+            <b>Nota de interpretação</b>
+            As descrições são sínteses institucionais, não classificações de desempenho ou autonomia. A existência de uma agência espacial não significa que ela concentre todas as competências nacionais. As atribuições e relações entre os atores devem ser examinadas em conjunto com os instrumentos de política, os programas e os resultados de cada país.
+        </div>
+
+        <div class="src">Fonte: elaboração própria, com base em documentos institucionais e fontes oficiais dos países analisados. Ver referências específicas nas respectivas fichas nacionais.</div>
+
+        <div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Os dez casos</span><span>03</span></div>
+    </div>
+</book-page>
+
+        <!-- Página 04: Matriz de capacidades -->
+<book-page data-label="Matriz de capacidades">
+    <div class="pg dark">
+        <div class="kicker">Capacidades tecnológicas nacionais</div>
+        <h2 class="h2">Matriz comparativa de capacidades</h2>
+        <p class="dek">Oito domínios tecnológicos, dez países. Diferentes trajetórias de desenvolvimento, operação e domínio nacional.</p>
+        
+        <div class="mx mt">
+            <div></div>
+            <div class="hd">Acesso ao espaço</div>
+            <div class="hd">Sistemas espaciais</div>
+            <div class="hd">Observação da Terra</div>
+            <div class="hd">Telecom.</div>
+            <div class="hd">Navegação e PNT</div>
+            <div class="hd">Segmento de solo</div>  
+            <div class="hd">Ciência e exploração</div>
+            <div class="hd">Consciência situacional</div>
+            
+            <div class="nm">Brasil</div>
+            <div class="m D me">D</div><div class="m P me">P</div><div class="m P me">P</div><div class="m P me">P</div><div class="m D me">D</div><div class="m P me">P</div><div class="m P me">P</div><div class="m I me">I</div>
+            
+            <div class="nm">Estados Unidos</div>
+            <div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div>
+            
+            <div class="nm">China</div>
+            <div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div>
+            
+            <div class="nm">Rússia</div>
+            <div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div>
+            
+            <div class="nm">Japão</div>
+            <div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m P">P</div><div class="m C">C</div><div class="m C">C</div><div class="m P">P</div>
+            
+            <div class="nm">Índia</div>
+            <div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m P">P</div><div class="m C">C</div><div class="m P">P</div><div class="m P">P</div>
+            
+            <div class="nm">Coreia do Sul</div>
+            <div class="m P">P</div><div class="m P">P</div><div class="m P">P</div><div class="m P">P</div><div class="m D">D</div><div class="m P">P</div><div class="m P">P</div><div class="m P">P</div>
+            
+            <div class="nm">Canadá</div>
+            <div class="m I">I</div><div class="m P">P</div><div class="m C">C</div><div class="m P">P</div><div class="m I">I</div><div class="m C">C</div><div class="m P">P</div><div class="m P">P</div>
+            
+            <div class="nm">Austrália</div>
+            <div class="m D">D</div><div class="m P">P</div><div class="m P">P</div><div class="m P">P</div><div class="m I">I</div><div class="m P">P</div><div class="m P">P</div><div class="m P">P</div>
+            
+            <div class="nm">Israel</div>
+            <div class="m P">P</div><div class="m C">C</div><div class="m C">C</div><div class="m P">P</div><div class="m I">I</div><div class="m C">C</div><div class="m P">P</div><div class="m C">C</div>
+        </div>
+
+        <div class="lg">
+            <span><i class="m C">C</i>Consolidada</span>
+            <span><i class="m P">P</i>Parcial</span>
+            <span><i class="m D">D</i>Em desenvolvimento</span>
+            <span><i class="m N">N</i>Não demonstrada</span>
+            <span><i class="m I">I</i>Indeterminada</span>
+        </div>
+       
+        <div class="rule"></div>
+        
+        <p class="body">
+            A capacidade espacial não se resume a lançadores. Países podem ter competências relevantes em satélites, instrumentos, aplicações, operação e infraestrutura mesmo quando dependem de serviços estrangeiros de lançamento. A leitura deve ser feita por domínio, não por “nota geral” do país.
+        </p>
+
+        <div class="caveat mt">
+            <b>Limites da classificação</b> Avaliação qualitativa preliminar das capacidades <em>demonstradas</em>. Não é o índice Spacepower do ESPI e não mede autonomia tecnológica ou política de forma direta. Interpretar sempre junto com as evidências, o período de referência e as limitações das fontes.
+        </div>
+
+        <div class="src">
+            Fonte: elaboração própria a partir de documentos oficiais e estudos institucionais. Critérios na Tabela 4.4 do relatório completo. Período de referência: 28 out. – 3 nov. 2026.
+        </div>
+    </div>
+</book-page>
+
+        <!-- Página 05: Distribuição das capacidades -->
+<book-page data-label="Distribuição das capacidades">
+    <div class="pg">
+        <div class="kicker">Capítulo 4</div>
+        <h2 class="h2">Distribuição das capacidades</h2>
+        <p class="dek">A distribuição das oito capacidades revela diferentes estágios de desenvolvimento tecnológico entre os dez países analisados.</p>
+
+        <div class="mt">
+            <div class="sb">
+                <span class="nm">Brasil</span>
+                <div class="bar">
+                    <div class="m P" style="flex:5">5</div>
+                    <div class="m D" style="flex:2">2</div>
+                    <div class="m I" style="flex:1">1</div>
+                </div>
+                <span class="tx">0 de 8 C</span>
+            </div>
+
+            <div class="sb">
+                <span class="nm">Austrália</span>
+                <div class="bar">
+                    <div class="m P" style="flex:6">6</div>
+                    <div class="m D" style="flex:1">1</div>
+                    <div class="m I" style="flex:1">1</div>
+                </div>
+                <span class="tx">0 de 8 C</span>
+            </div>
+
+            <div class="sb">
+                <span class="nm">Canadá</span>
+                <div class="bar">
+                    <div class="m C" style="flex:2">2</div>
+                    <div class="m P" style="flex:4">4</div>
+                    <div class="m I" style="flex:2">2</div>
+                </div>
+                <span class="tx">2 de 8 C</span>
+            </div>
+
+            <div class="sb">
+                <span class="nm">China</span>
+                <div class="bar">
+                    <div class="m C" style="flex:8">8</div>
+                </div>
+                <span class="tx">8 de 8 C</span>
+            </div>
+
+            <div class="sb">
+                <span class="nm">Coreia do Sul</span>
+                <div class="bar">
+                    <div class="m P" style="flex:7">7</div>
+                    <div class="m D" style="flex:1">1</div>
+                </div>
+                <span class="tx">0 de 8 C</span>
+            </div>
+
+            <div class="sb">
+                <span class="nm">Estados Unidos</span>
+                <div class="bar">
+                    <div class="m C" style="flex:8">8</div>
+                </div>
+                <span class="tx">8 de 8 C</span>
+            </div>
+
+            <div class="sb">
+                <span class="nm">Índia</span>
+                <div class="bar">
+                    <div class="m C" style="flex:5">5</div>
+                    <div class="m P" style="flex:3">3</div>
+                </div>
+                <span class="tx">5 de 8 C</span>
+            </div>
+
+            <div class="sb">
+                <span class="nm">Israel</span>
+                <div class="bar">
+                    <div class="m C" style="flex:4">4</div>
+                    <div class="m P" style="flex:3">3</div>
+                    <div class="m I" style="flex:1">1</div>
+                </div>
+                <span class="tx">4 de 8 C</span>
+            </div>
+
+            <div class="sb">
+                <span class="nm">Japão</span>
+                <div class="bar">
+                    <div class="m C" style="flex:6">6</div>
+                    <div class="m P" style="flex:2">2</div>
+                </div>
+                <span class="tx">6 de 8 C</span>
+            </div>
+
+            <div class="sb">
+                <span class="nm">Rússia</span>
+                <div class="bar">
+                    <div class="m C" style="flex:8">8</div>
+                </div>
+                <span class="tx">8 de 8 C</span>
+            </div>
+        </div>
+
+        <div class="lg">
+            <span><i class="m C">C</i>Consolidada</span>
+            <span><i class="m P">P</i>Parcial</span>
+            <span><i class="m D">D</i>Em desenvolvimento</span>
+            <span><i class="m N">N</i>Não demonstrada</span>
+            <span><i class="m I">I</i>Indeterminada</span>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="pull">
+            O perfil brasileiro reúne <em>cinco domínios parciais</em>,
+            dois em desenvolvimento e um ainda indeterminado.
+        </div>
+
+        <p class="body">
+            A distribuição evidencia trajetórias distintas: enquanto alguns
+            países apresentam capacidades consolidadas em todos os domínios
+            considerados, outros combinam competências parciais, iniciativas
+            em desenvolvimento e lacunas de evidência.
+        </p>
+
+        <div class="caveat mt">
+            <b>Como interpretar</b>
+            As barras representam a quantidade de domínios em cada categoria,
+            e não uma pontuação agregada. A mesma quantidade de capacidades
+            consolidadas não implica equivalência tecnológica entre países.
+            A classificação também não mede diretamente a autonomia nacional.
+        </div>
+
+        <div class="src">
+            Fonte: elaboração própria. Contagens derivadas da matriz
+            qualitativa da Tabela 4.4. Classificações preliminares,
+            sujeitas à validação das evidências por domínio.
+        </div>
+
+        <div class="folio">
+            <span>Benchmarking · Políticas Espaciais</span>
+            <span>Distribuição das capacidades</span>
+            <span>05</span>
+        </div>
+    </div>
+</book-page>
+
+        <!-- Página 06: Domínio a domínio -->
+<book-page data-label="Domínio a domínio">
+<div class="pg">
+<div class="kicker">Capacidades tecnológicas nacionais</div>
+<h2 class="h2">Distribuição das capacidades por domínio</h2>
+<p class="dek">A mesma matriz, lida por coluna: quantos dos dez países têm cada domínio consolidado, parcial, em desenvolvimento ou indeterminado.</p>
+
+<div class="mt14 dmx" style="gap:14px"><div class="dm"><span class="nm">Acesso ao espaço</span><div class="tl10"><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m P">P</i><i class="m P">P</i><i class="m D me">D</i><i class="m D">D</i><i class="m I">I</i></div><span class="tx">C 5 · P 2 · D 2 · I 1</span></div><div class="dm"><span class="nm">Sistemas espaciais</span><div class="tl10"><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m P me">P</i><i class="m P">P</i><i class="m P">P</i><i class="m P">P</i></div><span class="tx">C 6 · P 4</span></div><div class="dm"><span class="nm">Observação da Terra</span><div class="tl10"><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m P me">P</i><i class="m P">P</i><i class="m P">P</i></div><span class="tx">C 7 · P 3</span></div><div class="dm"><span class="nm">Telecomunicações</span><div class="tl10"><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m P me">P</i><i class="m P">P</i><i class="m P">P</i><i class="m P">P</i><i class="m P">P</i></div><span class="tx">C 5 · P 5</span></div><div class="dm"><span class="nm">Navegação e PNT</span><div class="tl10"><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m P">P</i><i class="m P">P</i><i class="m D me">D</i><i class="m D">D</i><i class="m I">I</i><i class="m I">I</i><i class="m I">I</i></div><span class="tx">C 3 · P 2 · D 2 · I 3</span></div><div class="dm"><span class="nm">Segmento de solo</span><div class="tl10"><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m P me">P</i><i class="m P">P</i><i class="m P">P</i></div><span class="tx">C 7 · P 3</span></div><div class="dm"><span class="nm">Ciência e exploração</span><div class="tl10"><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m P me">P</i><i class="m P">P</i><i class="m P">P</i><i class="m P">P</i><i class="m P">P</i><i class="m P">P</i></div><span class="tx">C 4 · P 6</span></div><div class="dm"><span class="nm">Consciência situacional</span><div class="tl10"><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m C">C</i><i class="m P">P</i><i class="m P">P</i><i class="m P">P</i><i class="m P">P</i><i class="m P">P</i><i class="m I me">I</i></div><span class="tx">C 4 · P 5 · I 1</span></div></div>
+<div class="lg"><span><i class="m C">C</i>Consolidada</span><span><i class="m P">P</i>Parcial</span><span><i class="m D">D</i>Em desenvolvimento</span><span><i class="m I">I</i>Indeterminada</span><span><i class="m C me" style="width:20px;min-height:20px;font-size:10px">·</i>Posição do Brasil</span></div>
+<div class="rule"></div>
+<div class="kg c3">
+<div class="kp"><b>7<small>de 10</small></b><span><b style="font:700 12px var(--serif)">Observação da Terra</b> é o domínio com mais países consolidados, empatado com Segmento de solo. Nos dois, o Brasil tem posição parcial (P).</span></div>
+<div class="kp br"><b>3<small>de 10</small></b><span><b style="font:700 12px var(--serif)">Navegação e PNT</b> concentra o menor número de países consolidados e o maior número de classificações indeterminadas (3).</span></div>
+<div class="kp"><b>41<small>de 80</small></b><span>células da matriz são “Consolidada”; 3 países (EUA, China e Rússia) respondem por 24 delas.</span></div>
+</div>
+<div class="caveat mt"><b>Como ler</b>Cada quadrado é um país no domínio indicado; a ordem dentro da linha é por categoria, não por país. A contagem mostra a distribuição das classificações, não uma pontuação. Brasil: <strong>D</strong> em Acesso ao espaço e Navegação/PNT; <strong>P</strong> em cinco domínios; <strong>I</strong> em Consciência situacional.</div>
+<div class="src">Fonte: elaboração própria a partir da matriz qualitativa (Tabela 4.4). Classificações preliminares.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Domínio a domínio</span><span>06</span></div>
+</div>
+</book-page>
+
+        <!-- Página 07: Governança -->
+<book-page data-label="Governança">
+    <div class="pg">
+        <div class="kicker">Leitura institucional</div>
+        <h2 class="h2">Modelos de governança espacial</h2>
+        <p class="dek">Os ecossistemas espaciais combinam diferentes graus de direção estatal, coordenação interinstitucional e participação industrial. Os padrões são analíticos, não categorias rígidas.</p>
+
+        <div class="g2 mt" style="gap:22px 24px">
+            <div class="card">
+                <small>China · Rússia</small>
+                <div class="h3">Direção estatal centralizada</div>
+                O Estado exerce papel predominante na definição de prioridades estratégicas, na organização institucional e na condução de programas espaciais, com participação relevante de organizações estatais e estruturas de defesa.
+            </div>
+
+            <div class="card">
+                <small>Estados Unidos</small>
+                <div class="h3">Governança interagências</div>
+                Competências distribuídas entre órgãos civis, militares e reguladores. Agências públicas, centros de pesquisa e empresas privadas participam de diferentes etapas do desenvolvimento e da operação espacial.
+            </div>
+
+            <div class="card">
+                <small>Japão · Canadá · Austrália</small>
+                <div class="h3">Coordenação pública e execução distribuída</div>
+                A formulação de políticas e a coordenação governamental articulam uma rede de agências, instituições de pesquisa, universidades e empresas responsáveis pela execução de atividades espaciais.
+            </div>
+
+            <div class="card">
+                <small>Índia · Coreia do Sul · Israel</small>
+                <div class="h3">Liderança pública e participação industrial</div>
+                O Estado mantém papel estratégico no desenvolvimento espacial, enquanto políticas industriais, pesquisa aplicada e mecanismos de participação empresarial ampliam a atuação do setor privado. Os arranjos civis e de defesa apresentam diferenças importantes entre os países.
+            </div>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="card br">
+            <small>Brasil · AEB / SINDAE</small>
+            <div class="h3">Coordenação sistêmica com execução interinstitucional</div>
+            Arquitetura formal consolidada: a AEB atua como órgão central do SINDAE, articulando INPE, DCTA, universidades, institutos de pesquisa e o setor produtivo. A existência dessa estrutura, porém, não garante continuidade programática nem integração automática entre planejamento, orçamento e execução — esses pontos devem ser avaliados pelos resultados e pela trajetória efetiva.
+        </div>
+
+        <div class="caveat mt">
+            <b>Limite da tipologia</b>
+            Os padrões não são mutuamente exclusivos. Um país pode combinar
+            coordenação central, execução distribuída, participação privada
+            e integração civil-militar. A classificação descreve tendências
+            institucionais, não estabelece uma hierarquia de eficiência,
+            capacidade tecnológica ou autonomia.
+        </div>
+
+        <div class="src">
+            Fonte: elaboração própria, com base em documentos institucionais
+            e marcos legais dos países analisados. Para o Brasil: Lei nº
+            8.854/1994 e Decreto nº 1.953/1996.
+        </div>
+
+        <div class="folio">
+            <span>Benchmarking · Políticas Espaciais</span>
+            <span>Governança</span>
+            <span>07</span>
+        </div>
+    </div>
+</book-page>
+
+        <!-- Página 08: Arranjos lado a lado -->
+<book-page data-label="Arranjos lado a lado">
+<div class="pg">
+<div class="kicker">Capítulo 3 · Comparação transversal</div>
+<h2 class="h2">Instituições e responsabilidades</h2>
+<p class="dek">Cinco dimensões institucionais por país. A tabela descreve arranjos — não mede eficiência, capacidade ou autonomia.</p>
+
+<div class="mt12"><table class="tb s">
+<thead><tr><th>País</th><th>Coordenação estratégica</th><th>Execução civil</th><th>Defesa e inteligência</th><th>Integração industrial</th><th>Arranjo predominante</th></tr></thead>
+<tbody><tr class="me"><td>Brasil</td><td>AEB / SINDAE</td><td>AEB, INPE e instituições executoras</td><td><span class="chip br">Relevante</span></td><td>Em expansão</td><td>Coordenação distribuída</td></tr><tr><td>Estados Unidos</td><td>Casa Branca e órgãos federais</td><td>NASA e múltiplas agências</td><td><span class="chip f">Muito elevada</span></td><td>Forte participação privada</td><td>Sistema interagências</td></tr><tr><td>China</td><td>Governo central e estruturas estatais</td><td>CNSA e organizações estatais</td><td><span class="chip f">Muito elevada</span></td><td>Estatal e comercial</td><td>Coordenação estatal estratégica</td></tr><tr><td>Rússia</td><td>Governo federal</td><td>Roscosmos e organizações vinculadas</td><td><span class="chip f">Muito elevada</span></td><td>Predominantemente estatal</td><td>Condução estatal centralizada</td></tr><tr><td>Japão</td><td>Gabinete e instâncias de política espacial</td><td>JAXA e instituições parceiras</td><td><span class="chip ext">Crescente</span></td><td>Elevada</td><td>Coordenação central, execução distribuída</td></tr><tr><td>Índia</td><td>Departamento do Espaço</td><td>ISRO e instituições associadas</td><td><span class="chip br">Relevante</span></td><td>Em expansão</td><td>Coordenação estatal, abertura gradual ao privado</td></tr><tr><td>Coreia do Sul</td><td>Governo central / KASA</td><td>KASA e institutos especializados</td><td><span class="chip br">Relevante</span></td><td>Crescente</td><td>Coordenação central em consolidação</td></tr><tr><td>Canadá</td><td>Governo federal / CSA</td><td>CSA e instituições parceiras</td><td><span class="chip br">Relevante</span></td><td>Elevada</td><td>Coordenação distribuída e cooperativa</td></tr><tr><td>Austrália</td><td>Governo federal / ASA</td><td>ASA e organizações parceiras</td><td><span class="chip br">Relevante</span></td><td>Em expansão</td><td>Agência coordenadora, execução distribuída</td></tr><tr><td>Israel</td><td>Governo</td><td>ISA</td><td><span class="chip f">Muito elevada</span></td><td>Elevada</td><td>A confirmar</td></tr></tbody></table></div>
+<div class="rule s"></div>
+<div class="label">Peso da dimensão de defesa e inteligência (10 países)</div>
+<div class="stk "><div class="k1" style="flex:40.00">Muito elevada · 4</div><div class="k2" style="flex:10.00">Cresc. · 1</div><div class="k0" style="flex:50.00">Relevante · 5</div></div>
+<div class="lgd"><span><i class="sw k1"></i>Muito elevada: EUA, China, Rússia, Israel</span><span><i class="sw k2"></i>Crescente: Japão</span><span><i class="sw k0"></i>Relevante: Brasil, Índia, Coreia, Canadá, Austrália</span></div>
+<div class="caveat mt"><b>Pendência editorial</b>O arranjo predominante de Israel está marcado como “[PENDENTE AUTOR: confirmar]” no relatório; aqui é exibido como “a confirmar”. Os níveis de defesa e de integração industrial são qualitativos.</div>
+<div class="src">Fonte: Tabela 3.1 do relatório (§3.1). Elaboração própria com base em documentos institucionais.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Arranjos lado a lado</span><span>08</span></div>
+</div>
+</book-page>
+
+        <!-- Página 09: Instituições -->
+<book-page data-label="Instituições">
+    <div class="pg">
+        <div class="kicker">Trajetórias nacionais</div>
+        <h2 class="h2">Formação institucional dos setores espaciais</h2>
+        <p class="dek">Marcos institucionais e tecnológicos selecionados para situar a evolução dos ecossistemas espaciais analisados.</p>
+        
+        <div class="mt">
+            <div class="tl">
+                <div class="tl-i">
+                    <span class="tl-y">1958</span>
+                    <div class="tl-t">Estados Unidos: lançamento do Explorer 1 (jan.); criação legal da NASA (jul.) e início de suas operações (out.).</div>
+                </div>
+                <div class="tl-i">
+                    <span class="tl-y">1962</span>
+                    <div class="tl-t">Canadá: lançamento do Alouette 1, primeiro satélite projetado e construído no país.</div>
+                </div>
+                <div class="tl-i">
+                    <span class="tl-y">1983</span>
+                    <div class="tl-t">Israel: estabelecimento da Israel Space Agency por decisão governamental.</div>
+                </div>
+                <div class="tl-i">
+                    <span class="tl-y">1988</span>
+                    <div class="tl-t">Israel: lançamento do Ofek-1, primeiro satélite israelense de reconhecimento.</div>
+                </div>
+                <div class="tl-i">
+                    <span class="tl-y">1989</span>
+                    <div class="tl-t">Canadá: criação da Canadian Space Agency; sua lei constitutiva é aprovada em 1990.</div>
+                </div>
+                <div class="tl-i hot">
+                    <span class="tl-y">1994</span>
+                    <div class="tl-t">Brasil: Lei nº 8.854 cria a Agência Espacial Brasileira (AEB).</div>
+                </div>
+                <div class="tl-i">
+                    <span class="tl-y">2003</span>
+                    <div class="tl-t">Japão: criação da JAXA, pela integração de três organizações nacionais de pesquisa e desenvolvimento aeroespacial.</div>
+                </div>
+                <div class="tl-i">
+                    <span class="tl-y">2018</span>
+                    <div class="tl-t">Austrália: início das operações da Australian Space Agency, em 1º de julho.</div>
+                </div>
+                <div class="tl-i">
+                    <span class="tl-y">2022</span>
+                    <div class="tl-t">Coreia do Sul: segundo voo do lançador Nuri é bem-sucedido, colocando cargas em órbita.</div>
+                </div>
+                <div class="tl-i">
+                    <span class="tl-y">2024</span>
+                    <div class="tl-t">Coreia do Sul: início das operações da Korea AeroSpace Administration (KASA), em 27 de maio.</div>
+                </div>
+                <div class="tl-i">
+                    <span class="tl-y">2026</span>
+                    <div class="tl-t">Japão: lançamento do QZS-7 (ago.); Austrália: publicação da Statement on Space (21 jul.).</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="folio">
+            <span>Benchmarking · Políticas Espaciais</span>
+            <span>Instituições</span>
+            <span>09</span>
+        </div>
+    </div>
+</book-page>
+
+        <!-- Página 10: Linha do tempo comparada -->
+<book-page data-label="Linha do tempo comparada">
+<div class="pg dark">
+<div class="kicker">Trajetórias nacionais</div>
+<h2 class="h2">Trajetórias institucionais e tecnológicas</h2>
+<p class="dek">Marcos institucionais (branco) e tecnológicos (laranja) selecionados nas fichas nacionais, na mesma escala de tempo.</p>
+<svg class="ch" viewBox="0 0 681 686" role="img" style="margin-top:10px"><line class="gl" x1="130.5" x2="130.5" y1="16" y2="686"/><text class="mu" x="130.5" y="10" text-anchor="middle">1960</text><line class="gl" x1="207.4" x2="207.4" y1="16" y2="686"/><text class="mu" x="207.4" y="10" text-anchor="middle">1970</text><line class="gl" x1="284.3" x2="284.3" y1="16" y2="686"/><text class="mu" x="284.3" y="10" text-anchor="middle">1980</text><line class="gl" x1="361.3" x2="361.3" y1="16" y2="686"/><text class="mu" x="361.3" y="10" text-anchor="middle">1990</text><line class="gl" x1="438.2" x2="438.2" y1="16" y2="686"/><text class="mu" x="438.2" y="10" text-anchor="middle">2000</text><line class="gl" x1="515.1" x2="515.1" y1="16" y2="686"/><text class="mu" x="515.1" y="10" text-anchor="middle">2010</text><line class="gl" x1="592.1" x2="592.1" y1="16" y2="686"/><text class="mu" x="592.1" y="10" text-anchor="middle">2020</text><text class="nm" x="0" y="63.0" style="fill:var(--flame)">Brasil</text><line class="ax" x1="92" x2="669" y1="59.0" y2="59.0"/><circle class="dot" cx="138.2" cy="59.0" r="4.2"/><text x="138.2" y="50.0" text-anchor="middle" style="font-size:8.5px">GOCNAE <tspan class="mu">’61</tspan></text><circle class="dot" cx="215.1" cy="59.0" r="4.2"/><text x="215.1" y="76.0" text-anchor="middle" style="font-size:8.5px">INPE <tspan class="mu">’71</tspan></text><circle class="dot" cx="392.0" cy="59.0" r="4.2"/><text x="392.0" y="50.0" text-anchor="middle" style="font-size:8.5px">AEB <tspan class="mu">’94</tspan></text><circle class="dot" cx="407.4" cy="59.0" r="4.2"/><text x="407.4" y="76.0" text-anchor="middle" style="font-size:8.5px">SINDAE <tspan class="mu">’96</tspan></text><circle class="hol" cx="461.3" cy="59.0" r="4.6"/><text x="461.3" y="50.0" text-anchor="middle" style="font-size:8.5px">VLS ✝ <tspan class="mu">’03</tspan></text><circle class="dotf" cx="569.0" cy="59.0" r="4.2"/><text x="569.0" y="76.0" text-anchor="middle" style="font-size:8.5px">SGDC <tspan class="mu">’17</tspan></text><circle class="dotf" cx="599.8" cy="59.0" r="4.2"/><text x="599.8" y="50.0" text-anchor="end" style="font-size:8.5px">Amazônia-1 <tspan class="mu">’21</tspan></text><text class="nm" x="0" y="129.0" >Estados Unidos</text><line class="ax" x1="92" x2="669" y1="125.0" y2="125.0"/><circle class="dot" cx="115.1" cy="125.0" r="4.2"/><text x="115.1" y="116.0" text-anchor="start" style="font-size:8.5px">NASA <tspan class="mu">’58</tspan></text><circle class="dotf" cx="199.7" cy="125.0" r="4.2"/><text x="199.7" y="142.0" text-anchor="middle" style="font-size:8.5px">Apollo <tspan class="mu">’69</tspan></text><circle class="dot" cx="584.4" cy="125.0" r="4.2"/><text x="584.4" y="116.0" text-anchor="middle" style="font-size:8.5px">USSF <tspan class="mu">’19</tspan></text><circle class="dot" cx="638.2" cy="125.0" r="4.2"/><text x="638.2" y="142.0" text-anchor="end" style="font-size:8.5px">Transp. esp. <tspan class="mu">’26</tspan></text><text class="nm" x="0" y="195.0" >China</text><line class="ax" x1="92" x2="669" y1="191.0" y2="191.0"/><circle class="dotf" cx="207.4" cy="191.0" r="4.2"/><text x="207.4" y="182.0" text-anchor="middle" style="font-size:8.5px">Dong Fang Hong 1 <tspan class="mu">’70</tspan></text><circle class="dotf" cx="592.1" cy="191.0" r="4.2"/><text x="592.1" y="208.0" text-anchor="end" style="font-size:8.5px">BeiDou-3 <tspan class="mu">’20</tspan></text><circle class="dotf" cx="607.5" cy="191.0" r="4.2"/><text x="607.5" y="182.0" text-anchor="end" style="font-size:8.5px">Tiangong <tspan class="mu">’22</tspan></text><circle class="dotf" cx="622.8" cy="191.0" r="4.2"/><text x="622.8" y="220.0" text-anchor="end" style="font-size:8.5px">Chang’e-6 <tspan class="mu">’24</tspan></text><text class="nm" x="0" y="261.0" >Rússia</text><line class="ax" x1="92" x2="669" y1="257.0" y2="257.0"/><circle class="dot" cx="384.3" cy="257.0" r="4.2"/><text x="384.3" y="248.0" text-anchor="middle" style="font-size:8.5px">Lei 5663-I <tspan class="mu">’93</tspan></text><circle class="dot" cx="538.2" cy="257.0" r="4.2"/><text x="538.2" y="274.0" text-anchor="end" style="font-size:8.5px">Pr-906 <tspan class="mu">’13</tspan></text><circle class="dot" cx="553.6" cy="257.0" r="4.2"/><text x="553.6" y="248.0" text-anchor="middle" style="font-size:8.5px">Roscosmos corp. <tspan class="mu">’15</tspan></text><circle class="dot" cx="630.5" cy="257.0" r="4.2"/><text x="630.5" y="286.0" text-anchor="end" style="font-size:8.5px">Prog. estendido <tspan class="mu">’25</tspan></text><text class="nm" x="0" y="327.0" >Japão</text><line class="ax" x1="92" x2="669" y1="323.0" y2="323.0"/><circle class="dot" cx="461.3" cy="323.0" r="4.2"/><text x="461.3" y="314.0" text-anchor="middle" style="font-size:8.5px">JAXA <tspan class="mu">’03</tspan></text><circle class="dot" cx="499.7" cy="323.0" r="4.2"/><text x="499.7" y="340.0" text-anchor="middle" style="font-size:8.5px">Lei Básica <tspan class="mu">’08</tspan></text><circle class="dotf" cx="592.1" cy="323.0" r="4.2"/><text x="592.1" y="314.0" text-anchor="end" style="font-size:8.5px">Hayabusa2 <tspan class="mu">’20</tspan></text><circle class="dotf" cx="622.8" cy="323.0" r="4.2"/><text x="622.8" y="340.0" text-anchor="end" style="font-size:8.5px">SLIM <tspan class="mu">’24</tspan></text><circle class="dotf" cx="638.2" cy="323.0" r="4.2"/><text x="638.2" y="302.0" text-anchor="end" style="font-size:8.5px">QZS-7 <tspan class="mu">’26</tspan></text><text class="nm" x="0" y="393.0" >Índia</text><line class="ax" x1="92" x2="669" y1="389.0" y2="389.0"/><circle class="dot" cx="199.7" cy="389.0" r="4.2"/><text x="199.7" y="380.0" text-anchor="middle" style="font-size:8.5px">ISRO <tspan class="mu">’69</tspan></text><circle class="dot" cx="222.8" cy="389.0" r="4.2"/><text x="222.8" y="406.0" text-anchor="middle" style="font-size:8.5px">DoS <tspan class="mu">’72</tspan></text><circle class="dot" cx="584.4" cy="389.0" r="4.2"/><text x="584.4" y="380.0" text-anchor="end" style="font-size:8.5px">NSIL <tspan class="mu">’19</tspan></text><circle class="dotf" cx="615.1" cy="389.0" r="4.2"/><text x="615.1" y="406.0" text-anchor="end" style="font-size:8.5px">Chandrayaan-3 <tspan class="mu">’23</tspan></text><circle class="dotf" cx="630.5" cy="389.0" r="4.2"/><text x="630.5" y="368.0" text-anchor="end" style="font-size:8.5px">SpaDeX <tspan class="mu">’25</tspan></text><circle class="dotf" cx="638.2" cy="389.0" r="4.2"/><text x="638.2" y="418.0" text-anchor="end" style="font-size:8.5px">Vikram-1 <tspan class="mu">’26</tspan></text><text class="nm" x="0" y="459.0" >Coreia do Sul</text><line class="ax" x1="92" x2="669" y1="455.0" y2="455.0"/><circle class="dotf" cx="376.7" cy="455.0" r="4.2"/><text x="376.7" y="446.0" text-anchor="middle" style="font-size:8.5px">KITSAT-1 <tspan class="mu">’92</tspan></text><circle class="dotf" cx="538.2" cy="455.0" r="4.2"/><text x="538.2" y="472.0" text-anchor="middle" style="font-size:8.5px">Naro <tspan class="mu">’13</tspan></text><circle class="dotf" cx="607.5" cy="455.0" r="4.2"/><text x="607.5" y="446.0" text-anchor="middle" style="font-size:8.5px">Nuri <tspan class="mu">’22</tspan></text><circle class="dot" cx="622.8" cy="455.0" r="4.2"/><text x="622.8" y="472.0" text-anchor="middle" style="font-size:8.5px">KASA <tspan class="mu">’24</tspan></text><text class="nm" x="0" y="525.0" >Canadá</text><line class="ax" x1="92" x2="669" y1="521.0" y2="521.0"/><circle class="dotf" cx="145.9" cy="521.0" r="4.2"/><text x="145.9" y="512.0" text-anchor="middle" style="font-size:8.5px">Alouette-1 <tspan class="mu">’62</tspan></text><circle class="dot" cx="353.6" cy="521.0" r="4.2"/><text x="353.6" y="538.0" text-anchor="middle" style="font-size:8.5px">CSA <tspan class="mu">’89</tspan></text><circle class="dot" cx="476.7" cy="521.0" r="4.2"/><text x="476.7" y="512.0" text-anchor="middle" style="font-size:8.5px">Marco <tspan class="mu">’05</tspan></text><circle class="dot" cx="584.4" cy="521.0" r="4.2"/><text x="584.4" y="538.0" text-anchor="end" style="font-size:8.5px">Estratégia <tspan class="mu">’19</tspan></text><circle class="dot" cx="615.1" cy="521.0" r="4.2"/><text x="615.1" y="512.0" text-anchor="end" style="font-size:8.5px">CAD 2,5 bi <tspan class="mu">’23</tspan></text><text class="nm" x="0" y="591.0" >Austrália</text><line class="ax" x1="92" x2="669" y1="587.0" y2="587.0"/><circle class="dot" cx="576.7" cy="587.0" r="4.2"/><text x="576.7" y="578.0" text-anchor="end" style="font-size:8.5px">ASA <tspan class="mu">’18</tspan></text><circle class="dot" cx="584.4" cy="587.0" r="4.2"/><text x="584.4" y="604.0" text-anchor="end" style="font-size:8.5px">Estratégia <tspan class="mu">’19</tspan></text><circle class="dot" cx="638.2" cy="587.0" r="4.2"/><text x="638.2" y="566.0" text-anchor="end" style="font-size:8.5px">Stmt. on Space <tspan class="mu">’26</tspan></text><text class="nm" x="0" y="657.0" >Israel</text><line class="ax" x1="92" x2="669" y1="653.0" y2="653.0"/><circle class="dot" cx="307.4" cy="653.0" r="4.2"/><text x="307.4" y="644.0" text-anchor="middle" style="font-size:8.5px">ISA <tspan class="mu">’83</tspan></text><circle class="dotf" cx="345.9" cy="653.0" r="4.2"/><text x="345.9" y="670.0" text-anchor="middle" style="font-size:8.5px">Ofek-1 <tspan class="mu">’88</tspan></text><circle class="dotf" cx="584.4" cy="653.0" r="4.2"/><text x="584.4" y="644.0" text-anchor="end" style="font-size:8.5px">Beresheet <tspan class="mu">’19</tspan></text><circle class="dot" cx="607.5" cy="653.0" r="4.2"/><text x="607.5" y="670.0" text-anchor="end" style="font-size:8.5px">Plano <tspan class="mu">’22</tspan></text><circle class="dotf" cx="630.5" cy="653.0" r="4.2"/><text x="630.5" y="632.0" text-anchor="end" style="font-size:8.5px">Ofek 19 <tspan class="mu">’25</tspan></text></svg><div class="lg"><span><svg class="ch" width="12" height="12" style="width:12px"><circle class="dot" cx="6" cy="6" r="4.5"/></svg>Marco institucional ou legal</span><span><svg class="ch" width="12" height="12" style="width:12px"><circle class="dotf" cx="6" cy="6" r="4.5"/></svg>Marco tecnológico ou de missão</span><span><svg class="ch" width="12" height="12" style="width:12px"><circle class="hol" cx="6" cy="6" r="4.2"/></svg>Acidente / revés</span></div>
+<div class="caveat mt"><b>Seleção, não inventário</b>São marcos citados nas fichas nacionais do relatório; cada país tem muitos outros. A proximidade entre pontos não indica equivalência de escala nem de resultado. O ponto do Brasil em 2003 refere-se ao acidente do VLS-1 em Alcântara (21 mortos).</div>
+<div class="src">Fonte: capítulos nacionais (§2.5–2.14). Elaboração própria.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Linha do tempo comparada</span><span>10</span></div>
+</div>
+</book-page>
+
+        <!-- Página 11: Brasil · Trajetória -->
+<book-page data-label="Brasil · Trajetória">
+    <div class="pg">
+        <div class="kicker">Brasil · 1</div>
+        <h2 class="h2">Formação e continuidade da política espacial</h2>
+        <p class="dek">Instrumentos institucionais e programáticos duradouros (PNDAE, AEB, SINDAE, edições do PNAE) existem. Sua existência, porém, não basta para garantir continuidade de execução, recursos ou resultados.</p>
+
+        <div class="mt">
+            <div class="tl">
+                <div class="tl-i"><span class="tl-y">1961</span><div class="tl-t">Criação do GOCNAE, embrião do atual INPE e marco inicial da organização institucional das atividades espaciais brasileiras.</div></div>
+                <div class="tl-i"><span class="tl-y">1971</span><div class="tl-t">Criação da COBAE, para assessorar a Presidência na política espacial, e do INPE, como órgão de execução de pesquisas espaciais no âmbito civil.</div></div>
+                <div class="tl-i"><span class="tl-y">1980</span><div class="tl-t">Instituição da Missão Espacial Completa Brasileira (MECB), concebida para desenvolver satélites, veículos lançadores e infraestrutura de lançamento nacionais.</div></div>
+                <div class="tl-i"><span class="tl-y">1993 · 1998</span><div class="tl-t">Lançamentos do SCD-1 e SCD-2, satélites brasileiros de coleta de dados ambientais.</div></div>
+                <div class="tl-i hot"><span class="tl-y">1994</span><div class="tl-t">Lei nº 8.854 cria a AEB; Decreto nº 1.332 aprova a atualização da Política Nacional de Desenvolvimento das Atividades Espaciais (PNDAE).</div></div>
+                <div class="tl-i hot"><span class="tl-y">1996</span><div class="tl-t">Decreto nº 1.953 institui o Sistema Nacional de Desenvolvimento das Atividades Espaciais (SINDAE), formalizando a articulação entre instituições executoras e participantes.</div></div>
+                <div class="tl-i"><span class="tl-y">2003</span><div class="tl-t">Acidente com o terceiro protótipo do VLS-1, em Alcântara, causa a morte de 21 profissionais durante a preparação para o lançamento.</div></div>
+                <div class="tl-i"><span class="tl-y">2003–2019</span><div class="tl-t">Cooperação Brasil–Ucrânia para o Cyclone-4: tratado assinado em 2003, denunciado em 2015, com término de vigência em 2016; extinção da empresa binacional em 2019.</div></div>
+                <div class="tl-i"><span class="tl-y">2017</span><div class="tl-t">Lançamento do SGDC, satélite geoestacionário destinado a comunicações estratégicas e à ampliação da infraestrutura de telecomunicações.</div></div>
+                <div class="tl-i hot"><span class="tl-y">2021</span><div class="tl-t">Lançamento do Amazônia-1, primeiro satélite brasileiro de observação da Terra projetado, integrado e testado no país; aprovação do PNAE 2022–2031, em dezembro.</div></div>
+            </div>
+        </div>
+
+        <div class="rule"></div>
+        <div class="label">Edições do PNAE</div>
+        <span class="chip br">1996–2005</span>
+        <span class="chip br">1998–2007</span>
+        <span class="chip br">2005–2014</span>
+        <span class="chip br">2012–2021</span>
+        <span class="chip f">2022–2031</span>
+
+        <div class="src">As edições do PNAE registram diferentes horizontes de planejamento. A existência de planos sucessivos não assegura, por si só, continuidade de recursos, execução física ou conclusão dos projetos.</div>
+
+        <div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Brasil · Trajetória</span><span>11</span></div>
+    </div>
+</book-page>
+
+        <!-- Página 12: Brasil · Financiamento -->
+<book-page data-label="Brasil · Financiamento">
+<div class="pg">
+<div class="kicker">Brasil · 2</div>
+<h2 class="h2">Financiamento do programa espacial brasileiro</h2>
+<p class="dek">Entre 2022 e 2026 a dotação da AEB variou de R$ 116 a R$ 160 milhões. A execução é alta; a previsibilidade, não.</p>
+
+<div class="label mt">AEB · orçamento total, R$ milhões nominais</div>
+<svg class="ch" viewBox="0 0 681 185" role="img"><line class="gl" x1="40" x2="667" y1="163.0" y2="163.0"/><text class="mu" x="34" y="166.0" text-anchor="end">100</text><line class="gl" x1="40" x2="667" y1="128.2" y2="128.2"/><text class="mu" x="34" y="131.2" text-anchor="end">120</text><line class="gl" x1="40" x2="667" y1="93.5" y2="93.5"/><text class="mu" x="34" y="96.5" text-anchor="end">140</text><line class="gl" x1="40" x2="667" y1="58.8" y2="58.8"/><text class="mu" x="34" y="61.8" text-anchor="end">160</text><line class="gl" x1="40" x2="667" y1="24.0" y2="24.0"/><text class="mu" x="34" y="27.0" text-anchor="end">180</text><text class="mu" x="60.0" y="180" text-anchor="middle">2022</text><text class="mu" x="206.8" y="180" text-anchor="middle">2023</text><text class="mu" x="353.5" y="180" text-anchor="middle">2024</text><text class="mu" x="500.2" y="180" text-anchor="middle">2025</text><text class="mu" x="647.0" y="180" text-anchor="middle">2026 (LOA)</text><polyline class="ln" points="60.0,135.0 206.8,59.3 353.5,101.1 500.2,123.7"/><polyline class="ln dsh" points="500.2,123.7 647.0,94.4"/><circle class="dot" cx="60.0" cy="135.0" r="3.6"/><text class="tt" x="60.0" y="126.0" text-anchor="middle">116,1</text><circle class="dotf" cx="206.8" cy="59.3" r="4.5"/><text class="tt fa" x="206.8" y="50.3" text-anchor="middle">159,7</text><circle class="dot" cx="353.5" cy="101.1" r="3.6"/><text class="tt" x="353.5" y="92.1" text-anchor="middle">135,6</text><circle class="dot" cx="500.2" cy="123.7" r="3.6"/><text class="tt" x="500.2" y="114.7" text-anchor="middle">122,6</text><circle class="hol" cx="647.0" cy="94.4" r="3.6"/><text class="tt" x="647.0" y="85.4" text-anchor="middle">139,5</text></svg>
+<div class="src" style="margin-top:2px">Pico em 2023; valores nominais, não corrigidos pela inflação. Em 2025, a dotação inicial de R$ 131,4 mi foi reduzida em R$ 8,8 mi após cancelamentos. Em 2026, os R$ 139,5 mi correspondem à LOA da AEB (UO 24205), não à execução; a comparação com anos anteriores exige cautela devido à reorganização dos programas orçamentários.</div>
+<div class="rule s"></div>
+<div class="row" style="gap:28px">
+<div>
+<div class="label">Para onde foi a dotação de 2025 (R$ 122,6 mi)</div>
+<div class="stk "><div class="k1" style="flex:54.71">TEDs 67,1</div><div class="k0" style="flex:42.35">Direto 51,9</div><div class="k3" style="flex:2.94"></div></div>
+<div class="lgd"><span><i class="sw k1"></i>Descentralizada via TED a instituições do SINDAE</span><span><i class="sw k0"></i>Crédito executado direto (pessoal, encargos, administração)</span><span><i class="sw k3"></i>Outras descentralizações: R$ 3,6 mi</span></div>
+<div class="mt8"><div class="hb" style="--lw:128px;--vw:40px"><div class="hb-row"><span>Missões e aplicações</span><div class="hb-t"><i class="f" style="width:100.0%"></i></div><span class="hb-v">27,3</span></div><div class="hb-row"><span>Infraestruturas e aplicações</span><div class="hb-t"><i class="f" style="width:96.4%"></i></div><span class="hb-v">26,3</span></div><div class="hb-row"><span>Demais destinos*</span><div class="hb-t"><i class="k3" style="width:49.3%"></i></div><span class="hb-v">13,5</span></div></div></div>
+<div class="src">*Derivado: TEDs (67,05) menos os dois destinos principais — inclui Alcântara, P&amp;D, capital humano e acesso ao espaço.</div>
+</div>
+<div>
+<div class="label">CT-Espacial (FNDCT) · R$ milhões</div>
+<div class="vb" style="height:145px"><div class="vb-c"><div class="vb-bar"><i class="" style="height:31.6%"><b>12,9</b></i></div><span class="vb-x">2022</span></div><div class="vb-c"><div class="vb-bar"><i class="h" style="height:100.0%"><b>40,9</b></i></div><span class="vb-x">2023*</span></div><div class="vb-c"><div class="vb-bar"><i class="" style="height:83.0%"><b>33,9</b></i></div><span class="vb-x">2024</span></div><div class="vb-c"><div class="vb-bar"><i class="h" style="height:7.6%"><b>3,1</b></i></div><span class="vb-x">2025*</span></div><div class="vb-c"><div class="vb-bar"><i class="h" style="height:38.9%"><b>15,9</b></i></div><span class="vb-x">2026 LOA</span></div></div>
+<div class="src">Valores de estágios orçamentários distintos: dotações atualizadas em 2022–2024; posição de jun./2025 após redução da dotação inicial; e LOA 2026. Não constituem série homogênea de execução. Em 2024, a arrecadação própria foi R$ 2,3 mi até outubro; houve complementação com recursos livres.</div>
+</div>
+</div>
+<div class="rule s"></div>
+<div class="kg c3"><div class="kp "><b>99,9<small>%</small></b><span>execução das despesas discricionárias e emendas de 2025: R$ 101,0 mi de R$ 101,1 mi</span></div><div class="kp "><b>R$ 1,5<small>bi</small></b></div><div class="kp br"><b>R$ 13,2<small>bi</small></b></div></div>
+<div class="caveat mt"><b>Não somar</b>Orçamento da AEB, FNDCT e cenários do PNAE têm naturezas distintas. Desde 2025 o Programa Espacial Brasileiro tem código 2307 e a gestão da agência aparece no Programa 0032 — cuidado ao comparar exercícios.</div>
+<div class="src">Fontes: Relatórios de Gestão da AEB; LOA 2026; atas do Comitê Gestor do CT-Espacial; PNAE 2022–2031. Análise detalhada nas seções 2.5.3 e 2.5.5 deste estudo.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Brasil · Financiamento</span><span>12</span></div>
+</div>
+</book-page>
+
+```html
+        <!-- Página 13: Brasil · Alcântara -->
+<book-page data-label="Brasil · Alcântara">
+<div class="pg">
+<div class="kicker">Brasil · 3</div>
+<h2 class="h2">Alcântara</h2>
+<p class="dek">A infraestrutura de lançamento, a cooperação internacional e os avanços na regularização territorial coexistem com desafios tecnológicos, institucionais e de autonomia no acesso ao espaço.</p>
+
+<div class="kg c4 mt">
+<div class="kp br"><b>2003</b><span>Acidente do VLS-1 em Alcântara, que interrompeu a campanha de lançamento do veículo.</span></div>
+<div class="kp"><b>R$ 483<small>mi</small></b><span>Investimento associado ao Cyclone-4 (2007–2016); projeto encerrado sem transferência tecnológica identificada pelo TCU.</span></div>
+<div class="kp"><b>2019</b><span>Entrada em vigor do Acordo de Salvaguardas Tecnológicas Brasil–EUA.</span></div>
+<div class="kp br"><b>2025</b><span>Primeiro lançamento comercial a partir do território brasileiro; missão HANBIT-Nano não concluída.</span></div>
+</div>
+
+<div class="rule"></div>
+<div class="label">Alcântara · acordo territorial de setembro de 2024</div>
+<div class="g2 body" style="gap:10px 24px">
+<p><b>78.105 ha</b><br>Área prevista para delimitação e titulação coletiva em favor das comunidades quilombolas, conforme o acordo.</p>
+<p><b>9.256 ha</b><br>Área correspondente ao Centro de Lançamento de Alcântara, contemplada no entendimento sobre a continuidade de seu funcionamento.</p>
+</div>
+<div class="src">O acordo de 19/09/2024 conciliou compromissos relativos à regularização territorial quilombola e à continuidade das atividades do CLA. Em 21/11/2024, a Corte Interamericana de Direitos Humanos declarou a responsabilidade internacional do Brasil por violações de direitos das comunidades quilombolas de Alcântara, estabelecendo reparações e obrigações cujo cumprimento permanece sujeito a acompanhamento.</div>
+
+<div class="rule"></div>
+<div class="label">Acesso ao espaço: infraestrutura, operação e desenvolvimento</div>
+<table class="tb s">
+<thead><tr><th>Dimensão</th><th>Situação</th><th>Contexto</th></tr></thead>
+<tbody>
+<tr><td>Infraestrutura</td><td><span class="chip br">Operacional</span></td><td>Centro de Lançamento de Alcântara, com atividades de preparação, modernização e apoio a operações de lançamento.</td></tr>
+<tr><td>Regime jurídico</td><td><span class="chip br">Vigente</span></td><td>AST Brasil–EUA (2019), voltado à proteção de tecnologias sujeitas a restrições de exportação; não representa transferência tecnológica ou domínio nacional de lançadores.</td></tr>
+<tr><td>Operação comercial</td><td><span class="chip ext">Realizada</span></td><td>Operação Spaceward, em dezembro de 2025. Os procedimentos e sistemas sob responsabilidade brasileira foram executados conforme planejado; o HANBIT-Nano sofreu anomalia em voo e não concluiu a missão.</td></tr>
+<tr><td>Lançador nacional</td><td><span class="chip f">Em desenv.</span></td><td>VLM-1 em desenvolvimento; o VLS-1 não alcançou inserção orbital e o projeto Cyclone-4 foi encerrado.</td></tr>
+</tbody></table>
+
+<div class="rule s"></div>
+<div class="label">Cronologia do acesso ao espaço</div>
+<div class="tl" style="margin-top:6px"><span>Marcos institucionais e tecnológicos</span>
+<div class="tl-i"><span class="tl-y">1980</span><div class="tl-t">MECB: concepção de uma estratégia de desenvolvimento de satélites, lançadores e infraestrutura de lançamento nacionais.</div></div>
+<div class="tl-i"><span class="tl-y">2003</span><div class="tl-t">Acidente durante a campanha de lançamento do VLS-1 em Alcântara, com consequências humanas e institucionais e interrupção da campanha.</div></div>
+<div class="tl-i"><span class="tl-y">2003–2016</span><div class="tl-t">Cooperação Brasil–Ucrânia para o Cyclone-4; tratado denunciado em 2015 e vigência encerrada em 2016. A empresa binacional foi posteriormente extinta.</div></div>
+<div class="tl-i"><span class="tl-y">2019 · 2024</span><div class="tl-t">Entrada em vigor do AST Brasil–EUA (2019); acordo entre União e comunidades quilombolas de Alcântara (setembro de 2024).</div></div>
+<div class="tl-i hot"><span class="tl-y">dez./2025</span><div class="tl-t">Operação Spaceward: primeiro lançamento comercial realizado a partir do Brasil. O HANBIT-Nano sofreu anomalia após cerca de 30 segundos de voo e a missão não foi concluída. A investigação foi posteriormente finalizada e divulgada pelo CENIPA em 2026.</div></div>
+</div>
+
+<div class="rule s"></div>
+<div class="g2 body" style="gap:2px 24px">
+<p><b>Missões e processos.</b> O ProSAME (Portaria PRE/AEB nº 1.738, jun./2025) formalizou critérios para seleção de missões vinculadas ao PNAE. O Catarina-A2 concluiu a revisão de aceitação em mar./2026.</p>
+<p><b>Leitura.</b> Alcântara reúne infraestrutura, capacidade de coordenação operacional e instrumentos de cooperação internacional. A capacidade nacional de lançamento orbital permanece em desenvolvimento, com desafios associados à consolidação tecnológica, continuidade programática e autonomia de acesso ao espaço.</p>
+</div>
+<div class="src">Fonte: §2.5.2 do relatório; Tribunal de Contas da União; AEB; Corte Interamericana de Direitos Humanos; CENIPA. Classificação: Acesso ao espaço = Em desenvolvimento (D).</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Brasil · Alcântara</span><span>13</span></div>
+</div>
+</book-page>
+```
+        <!-- Página 14: Brasil · Operar ≠ dominar -->
+<book-page data-label="Brasil · Operar ≠ dominar">
+    <div class="pg dark">
+        <div class="kicker">Brasil · 4</div>
+        <h2 class="h2">Capacidades operacionais e autonomia tecnológica</h2>
+        <p class="dek">Três casos mostram que operar sistemas e participar de programas internacionais não equivalem a domínio da cadeia tecnológica.</p>
+
+        <div class="g3 mt" style="gap:18px">
+            <div class="stat">
+                <div class="big" style="font-size:34px">2021</div>
+                <div class="cap"><b>Amazônia-1.</b> Primeiro satélite de observação da Terra projetado, integrado, testado e operado no Brasil. Capacidade nacional demonstrada em projeto, integração, testes e operação, embora persistam dependências externas em componentes e no acesso ao espaço. Lançamento, contudo, foi realizado pelo PSLV indiano; componentes críticos foram adquiridos no exterior.</div>
+            </div>
+
+            <div class="stat">
+                <div class="big" style="font-size:34px">2017</div>
+                <div class="cap"><b>SGDC.</b> Satélite geoestacionário de comunicações estratégicas. Fabricado pela Thales Alenia Space e lançado por veículo europeu. O Brasil participou da contratação e da operação do sistema, mas a fabricação permaneceu sob responsabilidade estrangeira.</div>
+            </div>
+
+            <div class="stat">
+                <div class="big" style="font-size:34px">R$ 483<small>mi</small></div>
+                <div class="cap"><b>Cyclone-4.</b> Projeto de cooperação Brasil–Ucrânia, com cerca de R$ 483 milhões investidos entre 2007 e 2016. Foi encerrado sem estabelecer a operação comercial prevista em Alcântara; o TCU não identificou transferência de tecnologia.</div>
+            </div>
+        </div>
+
+        <div class="rule"></div>
+
+        <div class="label">Brasil nos oito domínios (avaliação preliminar)</div>
+        <div class="mx" style="grid-template-columns:repeat(8,1fr)">
+            <div class="hd">Acesso ao espaço</div>
+            <div class="hd">Sistemas espaciais</div>
+            <div class="hd">Observação da Terra</div>
+            <div class="hd">Telecom.</div>
+            <div class="hd">Navegação e PNT</div>
+            <div class="hd">Segmento de solo</div>
+            <div class="hd">Ciência e exploração</div>
+            <div class="hd">Consciência situacional</div>
+
+            <div class="m D">D</div>
+            <div class="m P">P</div>
+            <div class="m P">P</div>
+            <div class="m P">P</div>
+            <div class="m D">D</div>
+            <div class="m P">P</div>
+            <div class="m P">P</div>
+            <div class="m I">I</div>
+        </div>
+
+        <div class="lg">
+            <span><i class="m C">C</i>Consolidada</span>
+            <span><i class="m P">P</i>Parcial</span>
+            <span><i class="m D">D</i>Em desenvolvimento</span>
+            <span><i class="m I">I</i>Indeterminada</span>
+        </div>
+
+        <p class="body">O Brasil demonstra capacidade de desenvolver, integrar, testar e operar satélites e de manter aplicações em funcionamento. Persistem, porém, dependências externas em componentes, tecnologias críticas e serviços de lançamento. Alcântara é um ativo estratégico, mas o país ainda não dispõe de capacidade nacional consolidada de lançamento orbital. Operar sistemas e participar de programas internacionais não significa, por si só, controlar as etapas tecnológicas e as cadeias de suprimentos que os sustentam.</p>
+
+        <div class="folio">
+            <span>Benchmarking · Políticas Espaciais</span>
+            <span>Brasil · Operar ≠ dominar</span>
+            <span>14</span>
+        </div>
+    </div>
+</book-page>
+
+        <!-- Página 15: Brasil · Gargalos -->
+        <book-page data-label="Brasil · Gargalos">
+            <div class="pg">
+                <div class="kicker">Brasil · 5</div>
+                <h2 class="h2">Fatores que condicionam o desenvolvimento do setor</h2>
+                <p class="dek">Dimensões interdependentes. A análise distingue fatos documentados, associações observadas e interpretações analíticas.</p>
+                <div class="mt">
+                    <table class="tb">
+                        <thead>
+                            <tr><th>Dimensão</th><th>Questão crítica</th><th>Efeito possível sobre as capacidades</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Financiamento</td><td>Oscilações orçamentárias, restrições fiscais e descontinuidade de recursos</td><td>Atrasos, interrupção de projetos e perda de previsibilidade</td></tr>
+                            <tr><td>Governança</td><td>Fragmentação de competências e dificuldades de coordenação no SINDAE</td><td>Desalinhamento entre planejamento, execução e responsabilidades</td></tr>
+                            <tr><td>Continuidade</td><td>Intervalos entre programas, missões e ciclos de desenvolvimento</td><td>Perda de equipes, conhecimentos acumulados e capacidade de execução</td></tr>
+                            <tr><td>Indústria</td><td>Limitações na escala de demanda e na cadeia de fornecimento nacional</td><td>Dependência externa e dificuldade de consolidar fornecedores</td></tr>
+                            <tr><td>Capital humano</td><td>Retenção, formação continuada e absorção de competências</td><td>Redução da capacidade de desenvolvimento, integração e operação</td></tr>
+                            <tr><td>Infraestrutura</td><td>Modernização, manutenção e continuidade operacional</td><td>Restrições à execução de programas e à ampliação de capacidades</td></tr>
+                            <tr><td>Dependências</td><td>Componentes, tecnologias, serviços e sistemas estrangeiros críticos</td><td>Limitação do controle nacional sobre o desenvolvimento e a operação</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="rule"></div>
+                <div class="label">Nível de sustentação das interpretações</div>
+                <div class="g3">
+                    <div class="card br"><div class="h3">Evidência direta</div>Fato documentado em fontes oficiais ou auditorias.</div>
+                    <div class="card"><div class="h3">Associação observada</div>Relação recorrente, sem causalidade demonstrada.</div>
+                    <div class="card"><div class="h3">Interpretação analítica</div>Explicação plausível, ainda não comprovada.</div>
+                </div>
+                <div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Brasil · Gargalos</span><span>15</span></div>
+            </div>
+        </book-page>
+
+        <!-- Página 16: Brasil · Avanços e limites -->
+<book-page data-label="Brasil · Avanços e limites">
+<div class="pg">
+<div class="kicker">Brasil · 6</div>
+<h2 class="h2">Capacidades nacionais e desafios de desenvolvimento</h2>
+<p class="dek">Oito domínios, avaliados pelo que foi demonstrado e pelo que ainda precisa ser verificado.</p>
+
+<div class="mt12"><table class="tb s">
+<thead><tr><th>Domínio</th><th>Nível</th><th>Avanços e evidências</th><th>Limitações a examinar</th></tr></thead>
+
+<tbody>
+<tr>
+<td>Observação da Terra</td>
+<td class="c"><span class="m P" style="min-height:22px">P</span></td>
+<td>Experiência em sensoriamento remoto, missões CBERS, aplicações e produtos de dados.</td>
+<td>Continuidade dos programas, domínio de componentes críticos, produção em escala.</td>
+</tr>
+<tr>
+<td>Sistemas espaciais</td>
+<td class="c"><span class="m P" style="min-height:22px">P</span></td>
+<td>Experiência institucional e industrial em integração, desenvolvimento e operação.</td>
+<td>Dependência de subsistemas, componentes e tecnologias de maior complexidade.</td>
+</tr>
+<tr>
+<td>Telecomunicações</td>
+<td class="c"><span class="m P" style="min-height:22px">P</span></td>
+<td>Operação de sistemas e infraestrutura de comunicação via satélite (SGDC).</td>
+<td>Controle da cadeia, fabricação de cargas úteis, continuidade de investimentos.</td>
+</tr>
+<tr>
+<td>Acesso ao espaço</td>
+<td class="c"><span class="m D" style="min-height:22px">D</span></td>
+<td>Alcântara e experiência acumulada em veículos lançadores.</td>
+<td>Ausência de capacidade nacional de lançamento orbital sustentada.</td>
+</tr>
+<tr>
+<td>Segmento de solo</td>
+<td class="c"><span class="m P" style="min-height:22px">P</span></td>
+<td>Rastreio, controle de missões, recepção e processamento de dados.</td>
+<td>Modernização, recursos contínuos, domínio de equipamentos e softwares críticos.</td>
+</tr>
+<tr>
+<td>Ciência e exploração</td>
+<td class="c"><span class="m P" style="min-height:22px">P</span></td>
+<td>Instituições de pesquisa e universidades em desenvolvimento tecnológico.</td>
+<td>Escala de financiamento, continuidade de equipes, conversão em sistemas operacionais.</td>
+</tr>
+<tr>
+<td>Navegação e PNT</td>
+<td class="c"><span class="m D" style="min-height:22px">D</span></td>
+<td>A matriz comparativa classifica o domínio nacional como em desenvolvimento.</td>
+<td>Documentar projetos, testes e capacidades nacionais de posicionamento, navegação e temporização.</td>
+</tr>
+<tr>
+<td>Consciência situacional</td>
+<td class="c"><span class="m I" style="min-height:22px">I</span></td>
+<td>As evidências disponíveis não permitem determinar com segurança o nível de maturidade.</td>
+<td>Levantar evidências sobre rastreamento de objetos, monitoramento orbital e acompanhamento de atividades espaciais.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="rule s"></div>
+<div class="label">Escala de maturidade aplicada ao Brasil (8 domínios)</div>
+<div class="stk "><div class="k1" style="flex:62.50">Parcial · 5</div><div class="k0" style="flex:25.00">Em desenv. · 2</div><div class="k3" style="flex:12.50">I · 1</div></div>
+<div class="lgd"><span><i class="sw k1"></i>P: etapas ou subsistemas relevantes, com limites de escala, desempenho ou dependência externa</span><span><i class="sw k0"></i>D: projeto, prototipagem, testes ou implantação</span><span><i class="sw k3"></i>I: Consciência situacional — informação insuficiente</span></div>
+<div class="rule s"></div>
+<div class="label">Três exemplos de “operar” sem “dominar”</div>
+<div class="kg c3">
+<div class="kp"><b>2021</b><span><b style="font:700 11.5px var(--serif)">Amazônia-1:</b> projetado, integrado, testado e operado no Brasil; lançado pelo PSLV indiano; componentes críticos importados.</span></div>
+<div class="kp"><b>2017</b><span><b style="font:700 11.5px var(--serif)">SGDC:</b> operado no país; fabricado pela Thales Alenia Space; lançado por Ariane 5.</span></div>
+<div class="kp"><b>1993·98</b><span><b style="font:700 11.5px var(--serif)">SCD-1 e SCD-2:</b> coleta de dados ambientais; base de competências em engenharia e integração.</span></div>
+</div>
+<div class="caveat mt"><b>Síntese</b>O Brasil tem estrutura institucional consolidada e competências relevantes em segmentos específicos. Os desafios recorrentes são continuidade de financiamento, fortalecimento da indústria nacional e ampliação da autonomia tecnológica e operacional.</div>
+<div class="src">Fonte: §4.2, §5.1 e §2.5.4 do relatório. Avaliação preliminar das capacidades demonstradas.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Brasil · Avanços e limites</span><span>16</span></div>
+</div>
+</book-page>
+
+        <!-- Página 17: Brasil · Lições -->
+<book-page data-label="Brasil · Lições">
+<div class="pg">
+<div class="kicker">Brasil · 7</div>
+<h2 class="h2">Referências internacionais e possibilidades de adaptação</h2>
+<p class="dek">Seis referências internacionais, o mecanismo observado e a condição para adaptá-lo ao contexto brasileiro.</p>
+
+<div class="mt12"><table class="tb s">
+<thead><tr><th>Referência</th><th>Experiência a examinar</th><th>Possível aplicação ao Brasil — e condições</th></tr></thead>
+<tbody>
+<tr><td>Estados Unidos</td><td>Demanda governamental e contratos para mobilizar capacidades industriais e privadas.</td><td>Fortalecer encomendas tecnológicas e contratação de longo prazo, condicionadas à previsibilidade orçamentária e à capacidade industrial nacional.</td></tr>
+<tr><td>Japão</td><td>Planejamento estratégico plurianual e apoio ao desenvolvimento tecnológico.</td><td>Articular planos, financiamento, metas e instrumentos de desenvolvimento industrial.</td></tr>
+<tr><td>Índia</td><td>Reformas institucionais e abertura gradual à participação privada.</td><td>Ampliar a participação empresarial preservando competências públicas estratégicas e coordenação.</td></tr>
+<tr><td>Coreia do Sul</td><td>Coordenação institucional e investimento em desenvolvimento tecnológico.</td><td>Articular política industrial, formação de pessoas e programas de sistemas nacionais.</td></tr>
+<tr><td>Canadá</td><td>Cooperação internacional associada a competências especializadas.</td><td>Usar parcerias para ampliar competências e participação em cadeias tecnológicas.</td></tr>
+<tr><td>Austrália</td><td>Agência coordenadora e desenvolvimento de nichos.</td><td>Priorizar domínios em que o Brasil possa consolidar competências com aplicações econômicas e estratégicas.</td></tr>
+</tbody></table></div>
+<div class="rule s"></div>
+<div class="label">Cinco hipóteses sobre os gargalos — todas ainda <em style="font-style:normal;color:var(--flame)">interpretação analítica</em></div>
+<div class="g2" style="gap:8px 24px">
+<div class="card"><small>Orçamentário</small>Baixa previsibilidade dos recursos dificulta a continuidade de programas tecnológicos.</div>
+<div class="card"><small>Institucional</small>Fragmentação de competências pode reduzir a coordenação entre planejamento e execução.</div>
+<div class="card"><small>Industrial</small>Demanda irregular pode limitar a consolidação de fornecedores nacionais.</div>
+<div class="card"><small>Tecnológico</small>Dependência de componentes críticos pode limitar o controle nacional dos sistemas.</div>
+<div class="card"><small>Educacional e científico</small>Descontinuidade de programas pode dificultar a retenção de competências especializadas.</div>
+<div class="card br"><small>Regra de leitura</small>Evidência direta ≠ associação observada ≠ interpretação analítica. Nenhuma das hipóteses acima é causalidade comprovada.</div>
+</div>
+<div class="caveat mt"><b>Não são modelos transferíveis</b>A relevância de cada experiência depende da compatibilidade com as condições nacionais de financiamento, governança, infraestrutura, capital humano e estrutura produtiva. O benchmarking identifica mecanismos, não receitas.</div>
+<div class="src">Fonte: Tabela 5.5 e §5.3 do relatório. Seção 5.4 em consolidação.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Brasil · Lições</span><span>17</span></div>
+</div>
+</book-page>
+
+        <!-- Página 18: Metas e resultados -->
+        <book-page data-label="Metas e resultados">
+            <div class="pg">
+                <div class="kicker">Capítulo 2</div>
+                <h2 class="h2">Metas, investimentos e resultados observados</h2>
+                <p class="dek">Seis números de peso, cada um com status distinto. Moedas e escopos diferentes — não comparar entre si.</p>
+                <div class="g2 mt" style="gap:20px 24px">
+                    <div class="card">
+                        <small>Japão</small>
+                        <div class="big" style="font-size:30px;margin:4px 0 8px">JPY 4 tri → 8 tri</div>
+                        Mercado espacial: de 2020 a 2030; ao menos JPY 13 tri até 2040. Space Strategy Fund: JPY 200 bi.
+                        <div style="margin-top:8px"><span class="chip ext">Meta / projeção</span></div>
+                    </div>
+                    <div class="card">
+                        <small>Austrália</small>
+                        <div class="big" style="font-size:30px;margin:4px 0 8px">A$ 12 bi</div>
+                        Triplicar o setor e gerar 20 mil empregos adicionais até 2030, em relação à referência de aproximadamente 10 mil empregos em 2018.
+                        <div style="margin-top:8px"><span class="chip ext">Meta / projeção</span></div>
+                    </div>
+                    <div class="card">
+                        <small>Israel</small>
+                        <div class="big" style="font-size:30px;margin:4px 0 8px">NIS 6 bi → 93 bi</div>
+                        Contribuição econômica estimada em 2023; projeção para 2050.
+                        <div style="margin-top:8px"><span class="chip ext">Meta / projeção</span></div>
+                    </div>
+                    <div class="card">
+                        <small>Índia</small>
+                        <div class="big" style="font-size:30px;margin:4px 0 8px">US$ 618,5 mi</div>
+                        Investimento privado acumulado até março de 2026; mais de 400 startups ativas.
+                        <div style="margin-top:8px"><span class="chip br">Registrado</span></div>
+                    </div>
+                    <div class="card">
+                        <small>China</small>
+                        <div class="big" style="font-size:30px;margin:4px 0 8px">RMB 575,8 bi</div>
+                        Valor de produção da indústria de navegação em 2024; RMB 169,9 bi no núcleo de chips, algoritmos e terminais.
+                        <div style="margin-top:8px"><span class="chip br">Registrado</span></div>
+                    </div>
+                    <div class="card">
+                        <small>Canadá</small>
+                        <div class="big" style="font-size:30px;margin:4px 0 8px">CAD 2,5 bi</div>
+                        Compromissos anunciados em março de 2023 para exploração espacial.
+                        <div style="margin-top:8px"><span class="chip no">Anunciado</span></div>
+                    </div>
+                </div>
+                <div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Metas e resultados</span><span>18</span></div>
+            </div>
+        </book-page>
+
+        <!-- Página 19: Cadência e escala -->
+        <book-page data-label="Cadência e escala">
+            <div class="pg">
+                <div class="kicker">China e Estados Unidos</div>
+                <h2 class="h2">Lançamentos e financiamento espacial</h2>
+                <p class="dek">Duas séries, dois escopos. Cada uma conta uma história parcial.</p>
+                <div class="label mt">China · tentativas de lançamento orbital por ano</div>
+                <div class="vb" style="height:170px">
+                    <div class="vb-c"><div class="vb-bar"><i style="height:42.4%"><b>39</b></i></div><span class="vb-x">2018</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:37.0%"><b>34</b></i></div><span class="vb-x">2019</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:42.4%"><b>39</b></i></div><span class="vb-x">2020</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:60.9%"><b>56</b></i></div><span class="vb-x">2021</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:69.6%"><b>64</b></i></div><span class="vb-x">2022</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:72.8%"><b>67</b></i></div><span class="vb-x">2023</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:73.9%"><b>68</b></i></div><span class="vb-x">2024</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i class="f" style="height:100.0%"><b>92</b></i></div><span class="vb-x">2025</span></div>
+                </div>
+                <div class="src">Em 2025, duas das 92 tentativas falharam (Flight Atlas). Quantidade isolada não mede desempenho: faltam massa em órbita, taxa de sucesso, custo e reutilização.</div>
+                <div class="rule"></div>
+                <div class="label">NASA · autoridade orçamentária total, US$ bilhões nominais</div>
+                <div class="vb" style="height:170px">
+                    <div class="vb-c"><div class="vb-bar"><i style="height:81.8%"><b>23,3</b></i></div><span class="vb-x">2021</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:84.5%"><b>24,0</b></i></div><span class="vb-x">2022</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:89.2%"><b>25,4</b></i></div><span class="vb-x">2023</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:87.4%"><b>24,9</b></i></div><span class="vb-x">2024</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:89.2%"><b>25,4</b></i></div><span class="vb-x">2025</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i class="f" style="height:100.0%"><b>28,4</b></i></div><span class="vb-x">2026</span></div>
+                </div>
+                <div class="src">Só contas da NASA, não o orçamento espacial total. A OCDE estimou em US$ 53,3 bi o gasto governamental norte-americano de 2025, sem atividades classificadas. Eixo parte do zero.</div>
+                <div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Cadência e escala</span><span>19</span></div>
+            </div>
+        </book-page>
+
+        <!-- Página 20: Trajetórias -->
+        <book-page data-label="Trajetórias">
+            <div class="pg">
+                <div class="kicker">Coreia do Sul e Rússia</div>
+                <h2 class="h2">Evolução do financiamento espacial sul-coreano</h2>
+                <p class="dek">Um sobe com a nova agência; o outro se estabiliza em patamar mais baixo.</p>
+                <div class="label mt">Coreia do Sul · orçamento da KASA, KRW bilhões</div>
+                <div class="vb" style="height:170px">
+                    <div class="vb-c"><div class="vb-bar"><i style="height:78.7%"><b>759,8</b></i></div><span class="vb-x">2024</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i class="f" style="height:100.0%"><b>964,9</b></i></div><span class="vb-x">2025</span></div>
+                </div>
+                <div class="src">Em 2025, KRW 806,4 bi foram para 44 projetos de P&D. A KASA foi criada em maio de 2024.</div>
+                <div class="rule"></div>
+                <div class="label">Rússia · programa estatal “Atividades Espaciais da Rússia”, RUB bilhões</div>
+                <div class="vb" style="height:170px">
+                    <div class="vb-c"><div class="vb-bar"><i class="f" style="height:100.0%"><b>376,87</b></i></div><span class="vb-x">2026</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:96.2%"><b>362,51</b></i></div><span class="vb-x">2027</span></div>
+                    <div class="vb-c"><div class="vb-bar"><i style="height:95.7%"><b>360,78</b></i></div><span class="vb-x">2028</span></div>
+                </div>
+                <div class="src">Lei Federal nº 426-FZ. O subtotal dos oito projetos (RUB 283,36 bi em 2026) não reconstrói o total do programa. Fala-se em cerca de RUB 4,5 tri até 2036 para o setor.</div>
+                <div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Trajetórias</span><span>20</span></div>
+            </div>
+        </book-page>
+
+        <!-- Página 21: Pessoas e empresas -->
+<book-page data-label="Pessoas e empresas">
+<div class="pg">
+<div class="kicker">Indústria e capital humano</div>
+<h2 class="h2">Emprego e dimensão da força de trabalho</h2>
+<p class="dek">Onde há dado público, a ordem de grandeza varia de poucos milhares a quase vinte mil trabalhadores — com definições diferentes.</p>
+
+<div class="label mt">Força de trabalho no setor espacial</div>
+<div class="hb" style="--lw:215px;--vw:60px"><div class="hb-row"><span>Austrália · 2024</span><div class="hb-t"><i class="f" style="width:100.0%"></i></div><span class="hb-v">17.000</span></div><div class="hb-row"><span>Canadá · 2024 · empregos diretos</span><div class="hb-t"><i class="f" style="width:86.0%"></i></div><span class="hb-v">14.622</span></div><div class="hb-row"><span>Coreia do Sul · 2024</span><div class="hb-t"><i class="f" style="width:65.6%"></i></div><span class="hb-v">11.147</span></div><div class="hb-row"><span>Israel · base do plano 2022</span><div class="hb-t"><i class="h" style="width:14.7%"></i></div><span class="hb-v">2.500</span></div></div>
+<div class="rule s"></div>
+<div class="label">Empresas e organizações</div>
+<div class="hb" style="--lw:215px;--vw:60px"><div class="hb-row"><span>Austrália · empresas espaciais</span><div class="hb-t"><i class="f" style="width:100.0%"></i></div><span class="hb-v">~620</span></div><div class="hb-row"><span>Índia · startups ativas</span><div class="hb-t"><i class="k2" style="width:64.5%"></i></div><span class="hb-v">400+</span></div><div class="hb-row"><span>Canadá · organizações ativas</span><div class="hb-t"><i class="f" style="width:32.3%"></i></div><span class="hb-v">200+</span></div><div class="hb-row"><span>Israel · empresas · base do plano</span><div class="hb-t"><i class="h" style="width:9.7%"></i></div><span class="hb-v">60</span></div></div>
+<div class="src">Definições diferentes: a Coreia inclui empresas, instituições de ensino e governo; o Canadá conta empregos diretos; a Índia, só startups; Israel mostra linha de base de 2022, não valor atual. EUA, China, Rússia, Japão e Brasil não têm indicador comparável no relatório.</div>
+<div class="rule"></div>
+<div class="g2" style="gap:18px 24px">
+<div><div class="label">Pesquisa e capital humano</div>
+<div class="kg c2"><div class="kp "><b>72<small>%</small></b><span>profissionais STEM no setor canadense; 41% engenheiros e cientistas</span></div><div class="kp "><b>11.147</b><span>pessoas na força de trabalho espacial coreana; polos em Goheung, Jinju/Sacheon e Daejeon</span></div></div></div>
+<div><div class="label">Investimento privado</div>
+<div class="kg c2"><div class="kp "><b>US$ 618,5<small>mi</small></b><span>Índia · acumulado até mar./2026</span></div><div class="kp "><b>A$ 289<small>mi</small></b><span>Austrália · em 2024</span></div></div></div>
+</div>
+<div class="rule"></div>
+<div class="label">Metas de capital humano em planos nacionais</div>
+<table class="tb s"><thead><tr><th>País</th><th>Meta</th><th>Status</th></tr></thead><tbody>
+<tr><td>Austrália</td><td>20 mil empregos adicionais até 2030 (base: 10 mil em 2018)</td><td><span class="chip ext">Meta</span></td></tr>
+<tr><td>Israel</td><td>10.000 trabalhadores e 4.000 estudantes com prática (plano 2022, 5 anos)</td><td><span class="chip ext">Meta</span></td></tr>
+<tr><td>Brasil</td><td>Retenção e formação continuada identificadas como gargalo; sem série comparável no relatório</td><td><span class="chip no">Não mensurado</span></td></tr>
+</tbody></table>
+<div class="caveat mt"><b>Ordem de grandeza, não ranking</b>Um setor com 17 mil pessoas pode ser mais ou menos complexo que um com 11 mil. O número descreve tamanho de força de trabalho, não domínio tecnológico.</div>
+<div class="src">Fontes: relatório §2.6.7, 2.7.2, 2.8.8, 2.9.7 e 2.11.6. Escopos e anos distintos; ver notas.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Pessoas e empresas</span><span>21</span></div>
+</div>
+</book-page>
+
+        <!-- Página 22: EUA · Ficha -->
+<book-page data-label="EUA · Ficha">
+<div class="pg">
+<div class="kicker">Ficha · Estados Unidos</div>
+<h2 class="h2">Dimensões do financiamento espacial norte-americano</h2>
+<p class="dek">O orçamento da NASA é uma fração do gasto governamental, que é uma fração da economia espacial. Cada barra mede algo diferente.</p>
+
+<div class="label mt">NASA · autoridade orçamentária por conta, US$ bilhões nominais</div>
+<div class="g2" style="gap:10px 24px"><div><div class="sub">Ciência</div><svg class="ch" viewBox="0 0 330 118" role="img"><line class="gl" x1="30" x2="320" y1="98.0" y2="98.0"/><text class="mu" x="24" y="101.0" text-anchor="end">6,0</text><line class="gl" x1="30" x2="320" y1="72.0" y2="72.0"/><text class="mu" x="24" y="75.0" text-anchor="end">7,0</text><line class="gl" x1="30" x2="320" y1="46.0" y2="46.0"/><text class="mu" x="24" y="49.0" text-anchor="end">8,0</text><line class="gl" x1="30" x2="320" y1="20.0" y2="20.0"/><text class="mu" x="24" y="23.0" text-anchor="end">9,0</text><text class="mu" x="50.0" y="113" text-anchor="middle">2021</text><text class="mu" x="100.0" y="113" text-anchor="middle">2022</text><text class="mu" x="150.0" y="113" text-anchor="middle">2023</text><text class="mu" x="200.0" y="113" text-anchor="middle">2024</text><text class="mu" x="250.0" y="113" text-anchor="middle">2025</text><text class="mu" x="300.0" y="113" text-anchor="middle">2026</text><polyline class="ln" points="50.0,64.4 100.0,56.1 150.0,51.4 200.0,63.6 250.0,63.4 300.0,65.5"/><circle class="dot" cx="50.0" cy="64.4" r="3.6"/><text class="tt" x="50.0" y="55.4" text-anchor="middle">7,291</text><circle class="dot" cx="100.0" cy="56.1" r="3.6"/><text class="tt" x="100.0" y="47.1" text-anchor="middle">7,611</text><circle class="dot" cx="150.0" cy="51.4" r="3.6"/><text class="tt" x="150.0" y="42.4" text-anchor="middle">7,792</text><circle class="dot" cx="200.0" cy="63.6" r="3.6"/><text class="tt" x="200.0" y="54.6" text-anchor="middle">7,325</text><circle class="dot" cx="250.0" cy="63.4" r="3.6"/><text class="tt" x="250.0" y="54.4" text-anchor="middle">7,332</text><circle class="dot" cx="300.0" cy="65.5" r="3.6"/><text class="tt" x="300.0" y="56.5" text-anchor="middle">7,250</text></svg></div><div><div class="sub">Exploração <em>· 2026 inclui US$ 3,6 bi de dotações anteriores/sem destino</em></div><svg class="ch" viewBox="0 0 330 118" role="img"><line class="gl" x1="30" x2="320" y1="98.0" y2="98.0"/><text class="mu" x="24" y="101.0" text-anchor="end">4,0</text><line class="gl" x1="30" x2="320" y1="59.0" y2="59.0"/><text class="mu" x="24" y="62.0" text-anchor="end">8,0</text><line class="gl" x1="30" x2="320" y1="20.0" y2="20.0"/><text class="mu" x="24" y="23.0" text-anchor="end">12,0</text><text class="mu" x="50.0" y="113" text-anchor="middle">2021</text><text class="mu" x="100.0" y="113" text-anchor="middle">2022</text><text class="mu" x="150.0" y="113" text-anchor="middle">2023</text><text class="mu" x="200.0" y="113" text-anchor="middle">2024</text><text class="mu" x="250.0" y="113" text-anchor="middle">2025</text><text class="mu" x="300.0" y="113" text-anchor="middle">2026</text><polyline class="ln" points="50.0,74.6 100.0,70.2 150.0,64.4 200.0,62.4 250.0,61.6 300.0,33.4"/><circle class="dot" cx="50.0" cy="74.6" r="3.6"/><text class="tt" x="50.0" y="65.6" text-anchor="middle">6,397</text><circle class="dot" cx="100.0" cy="70.2" r="3.6"/><text class="tt" x="100.0" y="61.2" text-anchor="middle">6,855</text><circle class="dot" cx="150.0" cy="64.4" r="3.6"/><text class="tt" x="150.0" y="55.4" text-anchor="middle">7,448</text><circle class="dot" cx="200.0" cy="62.4" r="3.6"/><text class="tt" x="200.0" y="53.4" text-anchor="middle">7,648</text><circle class="dot" cx="250.0" cy="61.6" r="3.6"/><text class="tt" x="250.0" y="52.6" text-anchor="middle">7,736</text><circle class="dotf" cx="300.0" cy="33.4" r="4.5"/><text class="tt fa" x="300.0" y="24.4" text-anchor="middle">10,628</text></svg></div><div><div class="sub">Operações espaciais</div><svg class="ch" viewBox="0 0 330 118" role="img"><line class="gl" x1="30" x2="320" y1="98.0" y2="98.0"/><text class="mu" x="24" y="101.0" text-anchor="end">3,0</text><line class="gl" x1="30" x2="320" y1="72.0" y2="72.0"/><text class="mu" x="24" y="75.0" text-anchor="end">4,0</text><line class="gl" x1="30" x2="320" y1="46.0" y2="46.0"/><text class="mu" x="24" y="49.0" text-anchor="end">5,0</text><line class="gl" x1="30" x2="320" y1="20.0" y2="20.0"/><text class="mu" x="24" y="23.0" text-anchor="end">6,0</text><text class="mu" x="50.0" y="113" text-anchor="middle">2021</text><text class="mu" x="100.0" y="113" text-anchor="middle">2022</text><text class="mu" x="150.0" y="113" text-anchor="middle">2023</text><text class="mu" x="200.0" y="113" text-anchor="middle">2024</text><text class="mu" x="250.0" y="113" text-anchor="middle">2025</text><text class="mu" x="300.0" y="113" text-anchor="middle">2026</text><polyline class="ln" points="50.0,69.3 100.0,72.7 150.0,65.1 200.0,66.3 250.0,51.3 300.0,61.0"/><circle class="dot" cx="50.0" cy="69.3" r="3.6"/><text class="tt" x="50.0" y="60.3" text-anchor="middle">4,102</text><circle class="dot" cx="100.0" cy="72.7" r="3.6"/><text class="tt" x="100.0" y="63.7" text-anchor="middle">3,975</text><circle class="dot" cx="150.0" cy="65.1" r="3.6"/><text class="tt" x="150.0" y="56.1" text-anchor="middle">4,267</text><circle class="dot" cx="200.0" cy="66.3" r="3.6"/><text class="tt" x="200.0" y="57.3" text-anchor="middle">4,220</text><circle class="dot" cx="250.0" cy="51.3" r="3.6"/><text class="tt" x="250.0" y="42.3" text-anchor="middle">4,795</text><circle class="dot" cx="300.0" cy="61.0" r="3.6"/><text class="tt" x="300.0" y="52.0" text-anchor="middle">4,425</text></svg></div><div><div class="sub">Total NASA</div><svg class="ch" viewBox="0 0 330 118" role="img"><line class="gl" x1="30" x2="320" y1="98.0" y2="98.0"/><text class="mu" x="24" y="101.0" text-anchor="end">20,0</text><line class="gl" x1="30" x2="320" y1="59.0" y2="59.0"/><text class="mu" x="24" y="62.0" text-anchor="end">25,0</text><line class="gl" x1="30" x2="320" y1="20.0" y2="20.0"/><text class="mu" x="24" y="23.0" text-anchor="end">30,0</text><text class="mu" x="50.0" y="113" text-anchor="middle">2021</text><text class="mu" x="100.0" y="113" text-anchor="middle">2022</text><text class="mu" x="150.0" y="113" text-anchor="middle">2023</text><text class="mu" x="200.0" y="113" text-anchor="middle">2024</text><text class="mu" x="250.0" y="113" text-anchor="middle">2025</text><text class="mu" x="300.0" y="113" text-anchor="middle">2026</text><polyline class="ln" points="50.0,72.5 100.0,66.5 150.0,56.0 200.0,60.0 250.0,56.0 300.0,32.1"/><circle class="dot" cx="50.0" cy="72.5" r="3.6"/><text class="tt" x="50.0" y="63.5" text-anchor="middle">23,271</text><circle class="dot" cx="100.0" cy="66.5" r="3.6"/><text class="tt" x="100.0" y="57.5" text-anchor="middle">24,041</text><circle class="dot" cx="150.0" cy="56.0" r="3.6"/><text class="tt" x="150.0" y="47.0" text-anchor="middle">25,384</text><circle class="dot" cx="200.0" cy="60.0" r="3.6"/><text class="tt" x="200.0" y="51.0" text-anchor="middle">24,877</text><circle class="dot" cx="250.0" cy="56.0" r="3.6"/><text class="tt" x="250.0" y="47.0" text-anchor="middle">25,382</text><circle class="dotf" cx="300.0" cy="32.1" r="4.5"/><text class="tt fa" x="300.0" y="23.1" text-anchor="middle">28,448</text></svg></div></div>
+<div class="src">Contas selecionadas; Aeronáutica e Tecnologia espacial omitidas por séries incompletas no quadro-fonte. Valores nominais, sem deflator; incluem dotações suplementares e plurianuais (CRS, 29 abr. 2026).</div>
+<div class="rule s"></div>
+<div class="row" style="gap:26px">
+<div style="flex:1.5"><div class="label">Três escopos que não se comparam</div><div class="hb" style="--lw:222px;--vw:92px"><div class="hb-row"><span>NASA · autoridade orçam. 2026</span><div class="hb-t"><i class="" style="width:14.8%"></i></div><span class="hb-v">US$ 28,4 bi</span></div><div class="hb-row"><span>Governo, total · OCDE 2025</span><div class="hb-t"><i class="k2" style="width:27.7%"></i></div><span class="hb-v">US$ 53,3 bi</span></div><div class="hb-row"><span>Economia espacial · valor adic. 2023</span><div class="hb-t"><i class="h" style="width:74.1%"></i></div><span class="hb-v">US$ 142,5 bi</span></div><div class="hb-row"><span>Indústrias privadas · produção bruta 2023</span><div class="hb-t"><i class="h" style="width:100.0%"></i></div><span class="hb-v">US$ 192,4 bi</span></div></div>
+<div class="lgd"><span><i class="sw k0"></i>Orçamento da agência</span><span><i class="sw k2"></i>Gasto governamental</span><span><i class="sw" style="--c:var(--flame)"></i>Medidas de atividade econômica, não orçamento</span></div></div>
+<div style="flex:1"><div class="label">Gasto governamental · OCDE 2025</div>
+<div style="display:flex;gap:12px;align-items:center"><svg class="ch" viewBox="0 0 100 100" width="104" height="104" style="width:104px;flex:none" role="img"><circle class="seg k1" cx="50" cy="50" r="40" stroke-width="24" stroke-dasharray="137.33 114.00" stroke-dashoffset="0.00" transform="rotate(-90 50 50)"/><circle class="seg k0" cx="50" cy="50" r="40" stroke-width="24" stroke-dasharray="113.20 138.13" stroke-dashoffset="-137.73" transform="rotate(-90 50 50)"/></svg>
+<div class="note"><b>54,8%</b> civil e uso dual<br><b>45,2%</b> demais categorias<br><span style="opacity:.7">exclui atividades classificadas</span></div></div></div>
+</div>
+<div class="rule s"></div>
+<div class="kg c4"><div class="kp "><b>12.436</b><span>satélites em órbita (23 jun. 2026); 94% de propriedade privada</span></div><div class="kp "><b>181</b><span>tentativas de lançamento orbital em 2025, incluindo 5 voos de teste da Starship</span></div><div class="kp "><b>34,3<small>%</small></b><span>das famílias de patentes espaciais do mundo (IP5, 2020–2023)</span></div><div class="kp "><b>12,7<small>%</small></b><span>das publicações espaciais no topo de citações (2024)</span></div></div>
+<div class="label mt14">Matriz de capacidades · Estados Unidos</div><div class="cs"><div class="hd">Acesso</div><div class="hd">Sistemas</div><div class="hd">Obs. Terra</div><div class="hd">Telecom.</div><div class="hd">PNT</div><div class="hd">Solo</div><div class="hd">Ciência</div><div class="hd">Sit. esp.</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div></div>
+<div class="caveat mt"><b>Ressalva</b>Consolidado nos oito domínios, mas as fontes não comprovam independência integral em componentes, materiais e subsistemas. O total de 2026 contém recursos que não representam crescimento recorrente.</div>
+<div class="src">Fontes: Congressional Research Service; OCDE (The Space Economy in Figures); relatório §2.14.4–2.14.5.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>EUA · Ficha</span><span>22</span></div>
+</div>
+</book-page>
+
+
+<!-- Página 23: China · Ficha -->
+<book-page data-label="China · Ficha">
+<div class="pg dark">
+
+    <div class="kicker">Ficha · China</div>
+    <h2 class="h2">Capacidades em operação, orçamento opaco</h2>
+    <p class="dek">A China dispõe de sistemas espaciais operacionais em múltiplos domínios. A dimensão dessas capacidades é mais verificável que a composição de seus investimentos e o grau de autonomia de sua cadeia de suprimentos.</p>
+
+    <div class="label mt">China · estimativa de despesas governamentais espaciais, US$ bilhões nominais (civil + militar)</div>
+
+    <div class="vb" style="height:145px">
+        <div class="vb-c"><div class="vb-bar"><i style="height:21.2%"><b>4,2</b></i></div><span class="vb-x">2015</span></div>
+        <div class="vb-c"><div class="vb-bar"><i style="height:24.7%"><b>4,9</b></i></div><span class="vb-x">2016</span></div>
+        <div class="vb-c"><div class="vb-bar"><i style="height:26.7%"><b>5,3</b></i></div><span class="vb-x">2017</span></div>
+        <div class="vb-c"><div class="vb-bar"><i style="height:29.3%"><b>5,8</b></i></div><span class="vb-x">2018</span></div>
+        <div class="vb-c"><div class="vb-bar"><i style="height:36.7%"><b>7,3</b></i></div><span class="vb-x">2019</span></div>
+        <div class="vb-c"><div class="vb-bar"><i style="height:44.5%"><b>8,9</b></i></div><span class="vb-x">2020</span></div>
+        <div class="vb-c"><div class="vb-bar"><i style="height:51.7%"><b>10,3</b></i></div><span class="vb-x">2021</span></div>
+        <div class="vb-c"><div class="vb-bar"><i style="height:60.0%"><b>11,9</b></i></div><span class="vb-x">2022</span></div>
+        <div class="vb-c"><div class="vb-bar"><i style="height:71.2%"><b>14,2</b></i></div><span class="vb-x">2023</span></div>
+        <div class="vb-c"><div class="vb-bar"><i class="f" style="height:100.0%"><b>19,9</b></i></div><span class="vb-x">2024</span></div>
+    </div>
+
+    <div class="src">Fonte: estimativas da Novaspace, reproduzidas pela Commercial Space Federation (2025). Não correspondem a orçamento oficial nem a despesas executadas auditadas. O valor de 2024 é 4,7 vezes o de 2015. Estimativas de outras instituições usam metodologias distintas e não devem ser combinadas diretamente.</div>
+
+    <div class="rule s"></div>
+
+    <div class="kg c4">
+        <div class="kp">
+            <b>92</b>
+            <span>tentativas de lançamento orbital em 2025, com duas falhas</span>
+        </div>
+        <div class="kp">
+            <b>RMB 575,8<small>bi</small></b>
+            <span>valor de produção da indústria de navegação por satélite em 2024</span>
+        </div>
+        <div class="kp">
+            <b>267</b>
+            <span>projetos científicos na estação Tiangong em 2025; mais de 450 TB de dados acumulados até o fim do ano</span>
+        </div>
+        <div class="kp">
+            <b>1.935<small>g</small></b>
+            <span>de amostras lunares retornadas pela missão Chang’e-6, em 2024</span>
+        </div>
+    </div>
+
+    <div class="rule s"></div>
+
+    <div class="label">Evidências de capacidades operacionais</div>
+
+    <div class="g3 mt" style="gap:12px">
+
+        <div class="card">
+            <small>OBSERVAÇÃO DA TERRA</small>
+            <div class="h3">Constelações em serviço</div>
+            Satélites Gaofen, incluindo o Gaofen-5 01A, fornecem produtos operacionais de sensoriamento remoto. A série meteorológica Fengyun mantém satélites em operação e disponibiliza dados para aplicações ambientais e meteorológicas.
+        </div>
+
+        <div class="card">
+            <small>TELECOMUNICAÇÕES</small>
+            <div class="h3">Serviços comerciais</div>
+            O sistema Tiantong-1 oferece comunicação móvel via satélite desde 2020, com serviços comerciais de voz e mensagens. A expansão de serviços diretos a dispositivos móveis amplia esse ecossistema; constelações de banda larga em órbita baixa ainda estão em implantação.
+        </div>
+
+        <div class="card">
+            <small>CONSCIÊNCIA SITUACIONAL ESPACIAL</small>
+            <div class="h3">Monitoramento orbital</div>
+            Avaliações independentes identificam satélites chineses empregados em atividades de vigilância do ambiente espacial, além de sensores e infraestrutura terrestre de acompanhamento. A extensão e o desempenho integral dessas capacidades permanecem pouco transparentes.
+        </div>
+
+    </div>
+
+    <div class="rule s"></div>
+
+    <div class="row" style="gap:22px">
+
+        <div>
+            <div class="label">Infraestrutura e operação</div>
+            <p class="note">A rede chinesa de rastreamento, telemetria e comando combina centros de controle, estações terrestres nacionais e no exterior, navios de rastreamento da classe Yuanwang e satélites retransmissores Tianlian. Essa estrutura sustenta operações em diferentes órbitas e missões.</p>
+        </div>
+
+        <div>
+            <div class="label">Atores centrais</div>
+            <p class="note"><b>CNSA</b> (atividades civis e cooperação) · <b>CMSA</b> (programa tripulado) · <b>CAS/NSSC</b> (ciência) · <b>CASC</b> e <b>CASIC</b> (conglomerados estatais) · Força Aeroespacial do ELP · empresas comerciais e governos locais.</p>
+        </div>
+
+    </div>
+
+    <div class="rule s"></div>
+
+    <div class="label">Instrumentos de planejamento</div>
+    <div class="tl" style="margin-top:6px">
+        <div class="tl-i">
+            <span class="tl-y">2022</span>
+            <div class="tl-t">Livro branco sobre as atividades espaciais chinesas, com prioridades para o período seguinte.</div>
+        </div>
+        <div class="tl-i">
+            <span class="tl-y">2024</span>
+            <div class="tl-t">Plano de Ciência Espacial 2024–2050, elaborado por CAS, CNSA e CMSA.</div>
+        </div>
+        <div class="tl-i">
+            <span class="tl-y">2025–27</span>
+            <div class="tl-t">Plano de ação para o desenvolvimento comercial seguro e de alta qualidade do setor espacial.</div>
+        </div>
+    </div>
+
+    <div class="label mt14">Matriz de capacidades · China</div>
+    <div class="cs">
+        <div class="hd">Acesso</div>
+        <div class="hd">Sistemas</div>
+        <div class="hd">Obs. Terra</div>
+        <div class="hd">Telecom.</div>
+        <div class="hd">PNT</div>
+        <div class="hd">Solo</div>
+        <div class="hd">Ciência</div>
+        <div class="hd">Sit. esp.</div>
+
+        <div class="m C">C</div>
+        <div class="m C">C</div>
+        <div class="m C">C</div>
+        <div class="m C">C</div>
+        <div class="m C">C</div>
+        <div class="m C">C</div>
+        <div class="m C">C</div>
+        <div class="m C">C</div>
+    </div>
+
+    <div class="caveat mt">
+        <b>Limites da avaliação</b>
+        A classificação consolidada indica sistemas e serviços operacionais nos oito domínios, não domínio integral de todos os componentes ou da cadeia de suprimentos. A autonomia em tecnologias críticas e a sustentabilidade financeira permanecem de difícil verificação. A classificação de consciência situacional espacial considera capacidades demonstradas, sem pressupor transparência ou cobertura integral do ambiente orbital.
+    </div>
+
+    <div class="src">Fontes: CNSA; National Satellite Meteorological Center; China Telecom; GSMA; CMSA; CASI; Novaspace; Flight Atlas. Ver referências específicas da ficha nacional e complementações bibliográficas.</div>
+
+    <div class="folio">
+        <span>Benchmarking · Políticas Espaciais</span>
+        <span>China · Ficha</span>
+        <span>23</span>
+    </div>
+
+</div>
+</book-page>
+
+
+        <!-- Página 24: Rússia · Ficha -->
+<book-page data-label="Rússia · Ficha">
+<div class="pg">
+<div class="kicker">Ficha · Rússia</div>
+<h2 class="h2">Distribuição do orçamento espacial russo</h2>
+<p class="dek">O orçamento é lido por projetos federais. Mais de um terço do subtotal de 2026 vai para a cosmonáutica tripulada.</p>
+
+<div class="label mt">Projetos federais · dotações em RUB bilhões</div>
+<svg class="ch" viewBox="0 0 681 258" role="img"><text x="0" y="21" style="font:400 11.5px var(--serif)">Cosmonáutica tripulada</text><rect class="bar k0" x="170" y="8.0" width="425.8" height="7"/><text x="599.8" y="15.0" style="font-size:8px">111,7</text><rect class="bar k2" x="170" y="16.0" width="459.0" height="7"/><text x="633.0" y="23.0" style="font-size:8px">120,4</text><rect class="bar k1" x="170" y="24.0" width="458.3" height="7"/><text x="632.3" y="31.0" style="font-size:8px">120,2</text><text x="0" y="51" style="font:400 11.5px var(--serif)">Comunicação e obs. da Terra</text><rect class="bar k0" x="170" y="38.0" width="232.5" height="7"/><text x="406.5" y="45.0" style="font-size:8px">61,0</text><rect class="bar k2" x="170" y="46.0" width="228.4" height="7"/><text x="402.4" y="53.0" style="font-size:8px">59,9</text><rect class="bar k1" x="170" y="54.0" width="207.9" height="7"/><text x="381.9" y="61.0" style="font-size:8px">54,5</text><text x="0" y="81" style="font:400 11.5px var(--serif)">Navegação e tempo</text><rect class="bar k0" x="170" y="68.0" width="126.3" height="7"/><text x="300.3" y="75.0" style="font-size:8px">33,1</text><rect class="bar k2" x="170" y="76.0" width="104.1" height="7"/><text x="278.1" y="83.0" style="font-size:8px">27,3</text><rect class="bar k1" x="170" y="84.0" width="94.4" height="7"/><text x="268.4" y="91.0" style="font-size:8px">24,7</text><text x="0" y="111" style="font:400 11.5px var(--serif)">Acesso sob. e competitivo</text><rect class="bar k0" x="170" y="98.0" width="112.3" height="7"/><text x="286.3" y="105.0" style="font-size:8px">29,4</text><rect class="bar k2" x="170" y="106.0" width="199.9" height="7"/><text x="373.9" y="113.0" style="font-size:8px">52,4</text><rect class="bar k1" x="170" y="114.0" width="141.3" height="7"/><text x="315.3" y="121.0" style="font-size:8px">37,1</text><text x="0" y="141" style="font:400 11.5px var(--serif)">Ciência espacial</text><rect class="bar k0" x="170" y="128.0" width="96.5" height="7"/><text x="270.5" y="135.0" style="font-size:8px">25,3</text><rect class="bar k2" x="170" y="136.0" width="114.2" height="7"/><text x="288.2" y="143.0" style="font-size:8px">30,0</text><rect class="bar k1" x="170" y="144.0" width="198.8" height="7"/><text x="372.8" y="151.0" style="font-size:8px">52,1</text><text x="0" y="171" style="font:400 11.5px var(--serif)">Energia nuclear espacial</text><rect class="bar k0" x="170" y="158.0" width="39.0" height="7"/><text x="213.0" y="165.0" style="font-size:8px">10,2</text><rect class="bar k2" x="170" y="166.0" width="85.6" height="7"/><text x="259.6" y="173.0" style="font-size:8px">22,4</text><rect class="bar k1" x="170" y="174.0" width="73.9" height="7"/><text x="247.9" y="181.0" style="font-size:8px">19,4</text><text x="0" y="201" style="font:400 11.5px var(--serif)">Sistema produtivo-tecnol.</text><rect class="bar k0" x="170" y="188.0" width="43.5" height="7"/><text x="217.5" y="195.0" style="font-size:8px">11,4</text><rect class="bar k2" x="170" y="196.0" width="42.9" height="7"/><text x="216.9" y="203.0" style="font-size:8px">11,2</text><rect class="bar k1" x="170" y="204.0" width="46.1" height="7"/><text x="220.1" y="211.0" style="font-size:8px">12,1</text><text x="0" y="231" style="font:400 11.5px var(--serif)">Recursos humanos</text><rect class="bar k0" x="170" y="218.0" width="4.7" height="7"/><text x="178.7" y="225.0" style="font-size:8px">1,2</text><rect class="bar k2" x="170" y="226.0" width="1.1" height="7"/><text x="175.1" y="233.0" style="font-size:8px">0,3</text><rect class="bar k1" x="170" y="234.0" width="1.2" height="7"/><text x="175.2" y="241.0" style="font-size:8px">0,3</text></svg>
+<div class="lgd" style="margin-top:0"><span><i class="sw k0"></i>2026</span><span><i class="sw k2"></i>2027 (planejado)</span><span><i class="sw k1"></i>2028 (planejado)</span></div>
+<div class="src">Lei Federal nº 426-FZ (28 nov. 2025), Anexo 16. Em 2026, cosmonáutica tripulada (39,4%), comunicação/obs. da Terra (21,5%) e navegação (11,7%) somam 72,6% do subtotal.</div>
+<div class="rule s"></div>
+<div class="label">Quanto do programa estatal os oito projetos explicam (RUB bi)</div>
+<div class="wf"><span class="sub tight">2026</span><div class="stk sm"><div class="k0" style="flex:75.19">8 projetos 283,4</div><div class="k4" style="flex:24.81">93,5</div></div></div><div class="wf"><span class="sub tight">2027*</span><div class="stk sm"><div class="k0" style="flex:85.95">8 projetos 323,9</div><div class="k4" style="flex:10.24">38,6</div></div></div><div class="wf"><span class="sub tight">2028*</span><div class="stk sm"><div class="k0" style="flex:85.01">8 projetos 320,4</div><div class="k4" style="flex:10.72">40,4</div></div></div>
+<div class="src">Cinza: diferença não decomposta pelo anexo. Os 8 projetos explicam 75,2% (2026), 89,4% (2027) e 88,8% (2028) do programa “Atividades Espaciais da Rússia”: RUB 376,87 / 362,51 / 360,78 bi. *Planejado.</div>
+<div class="rule s"></div>
+<div class="row" style="gap:26px">
+<div><div class="label">Tentativas de lançamento orbital, 2025</div><div class="hb" style="--lw:110px;--vw:40px"><div class="hb-row"><span>Estados Unidos</span><div class="hb-t"><i class="k0" style="width:100.0%"></i></div><span class="hb-v">181</span></div><div class="hb-row"><span>China</span><div class="hb-t"><i class="k0" style="width:50.8%"></i></div><span class="hb-v">92</span></div><div class="hb-row"><span>Rússia</span><div class="hb-t"><i class="f" style="width:9.4%"></i></div><span class="hb-v">17</span></div></div>
+<div class="src">Contagem depende da metodologia (GCAT, Flight Atlas). A Rússia opera com Soyuz e Angara.</div></div>
+<div><div class="kg c2"><div class="kp "><b>RUB 4,5<small>tri</small></b><span>estimativa do projeto nacional até 2036 (mai./2025); em nov./2026, “mais de RUB 4 tri” em 11 anos</span></div></div>
+<p class="note mt8"><b>Baikonur</b> fica no Cazaquistão e é arrendada; Plesetsk e Vostochny são próprias.</p></div>
+</div>
+<div class="label mt14">Matriz de capacidades · Rússia</div><div class="cs"><div class="hd">Acesso</div><div class="hd">Sistemas</div><div class="hd">Obs. Terra</div><div class="hd">Telecom.</div><div class="hd">PNT</div><div class="hd">Solo</div><div class="hd">Ciência</div><div class="hd">Sit. esp.</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div></div>
+<div class="caveat mt"><b>Ressalva</b>Capacidade operacional não equivale a independência industrial: o relatório cita dificuldades com eletrônica espacial, equipamentos e fornecedores (Luzin, 2024, período pré-2024).</div>
+<div class="src">Fontes: Lei Federal nº 426-FZ; Luzin (2024); relatório §2.13.3–2.13.4.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Rússia · Ficha</span><span>24</span></div>
+</div>
+</book-page>
+
+        <!-- Página 25: Japão · Ficha -->
+<book-page data-label="Japão · Ficha">
+<div class="pg">
+<div class="kicker">Ficha · Japão</div>
+<h2 class="h2">Planejamento, financiamento e resultados do Japão</h2>
+<p class="dek">O Japão combina plano de longo prazo com instrumento financeiro dedicado. Os resultados de 2026 reabilitam o H3, sem encerrar o debate sobre cadência.</p>
+
+<div class="label mt">Recursos divulgados para o setor · JPY bilhões</div>
+<div class="stk "><div class="k0" style="flex:47.55">Orçamento inicial 2026 · 496,7</div><div class="k2" style="flex:29.13">Suplementar 2025 · 304,3</div><div class="k1" style="flex:19.15">SSF · 200</div><div class="k3" style="flex:4.17"></div></div>
+<div class="lgd"><span><i class="sw k0"></i>Orçamento inicial de 2026: 496,7</span><span><i class="sw k2"></i>Suplementar de 2025, exceto o fundo: 304,3 (derivado de 504,3 − 200)</span><span><i class="sw k1"></i>Space Strategy Fund: 200 (dentro dos 504,3)</span><span><i class="sw k3"></i>Mecanismos de financiamento (programa K e SBIR fase 3): 43,6</span></div>
+<div class="src">Total divulgado: JPY 1.044,6 bi — agregado de exercícios e mecanismos diferentes; não é orçamento anual. Os 43,6 bi são despesa prevista de mecanismos, não execução do Space Strategy Fund.</div>
+<div class="rule s"></div>
+<div class="row" style="gap:28px">
+<div><div class="label">Mercado espacial · JPY trilhões</div>
+<div class="vb" style="height:140px"><div class="vb-c"><div class="vb-bar"><i class="" style="height:30.8%"><b>4</b></i></div><span class="vb-x">2020</span></div><div class="vb-c"><div class="vb-bar"><i class="h" style="height:61.5%"><b>8</b></i></div><span class="vb-x">2030</span></div><div class="vb-c"><div class="vb-bar"><i class="h" style="height:100.0%"><b>≥13</b></i></div><span class="vb-x">2040</span></div></div>
+<div class="src">2020 é base; 2030 e 2040 são metas do plano, não resultados.</div></div>
+<div><div class="label">Lançador H3 · voos recentes</div>
+<table class="tb s"><tbody>
+<tr><td>F8</td><td>dez./2025</td><td><span class="chip f">Falha</span></td></tr>
+<tr><td>F9</td><td>2026</td><td><span class="chip br">Sucesso</span></td></tr>
+<tr><td>F10</td><td>out./2026</td><td><span class="chip br">Sucesso · MMX</span></td></tr>
+</tbody></table>
+<p class="note mt8">Confiabilidade e cadência permanecem pontos de atenção.</p></div>
+</div>
+<div class="rule s"></div>
+<div class="kg c3"><div class="kp "><b>7</b><span>satélites na configuração-alvo do QZSS; QZS-7 lançado em ago./2026 — expansão ainda em curso</span></div><div class="kp "><b>55<small>m</small></b><span>de precisão do pouso da SLIM (jan./2024) em relação ao ponto planejado</span></div><div class="kp "><b>2020</b><span>Hayabusa2 devolve amostras do asteroide Ryugu: missão interplanetária completa</span></div></div>
+<div class="g2 mt8 body" style="gap:2px 24px">
+<p><b>Instrumentos.</b> Lei Básica do Espaço (2008; alterada em 2026), Plano Básico (2023), Roteiro de Implementação (2025), Estratégia de Tecnologia (2024; revisões 2025–26).</p>
+<p><b>Lacuna.</b> A própria estratégia reconhece dependência de fornecedores estrangeiros em componentes e fixa autonomia da cadeia como prioridade.</p>
+</div>
+<div class="label mt14">Matriz de capacidades · Japão</div><div class="cs"><div class="hd">Acesso</div><div class="hd">Sistemas</div><div class="hd">Obs. Terra</div><div class="hd">Telecom.</div><div class="hd">PNT</div><div class="hd">Solo</div><div class="hd">Ciência</div><div class="hd">Sit. esp.</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m P">P</div><div class="m C">C</div><div class="m C">C</div><div class="m P">P</div></div>
+<div class="caveat mt"><b>Ressalva</b>O QZSS é regional e não equivale a um sistema global como o GPS. Escala industrial e competitividade comercial exigem acompanhamento por indicadores de execução.</div>
+<div class="src">Fonte: relatório §2.10.2–2.10.7. Valores nominais em ienes; exercícios distintos.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Japão · Ficha</span><span>25</span></div>
+</div>
+</book-page>
+
+        <!-- Página 26: Índia · Ficha -->
+<book-page data-label="Índia · Ficha">
+<div class="pg">
+<div class="kicker">Ficha · Índia</div>
+<h2 class="h2">Orçamento espacial e execução na Índia</h2>
+<p class="dek">A Índia pouco muda o patamar de gasto e amplia o papel do setor privado. O resultado visível está em missões e lançadores.</p>
+
+<div class="label mt">Departamento do Espaço · ₹ mil crore (BE, RE e executado)</div>
+<svg class="ch" viewBox="0 0 681 190" role="img"><line class="gl" x1="46" x2="671" y1="166.0" y2="166.0"/><text class="mu" x="40" y="169.0" text-anchor="end">0</text><line class="gl" x1="46" x2="671" y1="115.3" y2="115.3"/><text class="mu" x="40" y="118.3" text-anchor="end">5</text><line class="gl" x1="46" x2="671" y1="64.7" y2="64.7"/><text class="mu" x="40" y="67.7" text-anchor="end">10</text><line class="gl" x1="46" x2="671" y1="14.0" y2="14.0"/><text class="mu" x="40" y="17.0" text-anchor="end">15</text><text class="mu" x="98.1" y="183" text-anchor="middle">2021–22</text><rect class="bar k0" x="72.6" y="24.6" width="15" height="141.4"/><text x="80.1" y="21.6" text-anchor="middle" style="font-size:7.5px">13,9</text><text class="mu" x="202.3" y="183" text-anchor="middle">2022–23</text><rect class="bar k0" x="176.8" y="27.2" width="15" height="138.8"/><text x="184.3" y="24.2" text-anchor="middle" style="font-size:7.5px">13,7</text><text class="mu" x="306.4" y="183" text-anchor="middle">2023–24</text><rect class="bar k0" x="280.9" y="38.9" width="15" height="127.1"/><text x="288.4" y="35.9" text-anchor="middle" style="font-size:7.5px">12,5</text><rect class="bar k2" x="298.9" y="53.8" width="15" height="112.2"/><text x="306.4" y="50.8" text-anchor="middle" style="font-size:7.5px">11,1</text><rect class="bar k1" x="316.9" y="57.3" width="15" height="108.7"/><text x="324.4" y="54.3" text-anchor="middle" style="font-size:7.5px">10,7</text><text class="mu" x="410.6" y="183" text-anchor="middle">2024–25</text><rect class="bar k0" x="385.1" y="33.8" width="15" height="132.2"/><text x="392.6" y="30.8" text-anchor="middle" style="font-size:7.5px">13,0</text><rect class="bar k2" x="403.1" y="47.2" width="15" height="118.8"/><text x="410.6" y="44.2" text-anchor="middle" style="font-size:7.5px">11,7</text><rect class="bar k1" x="421.1" y="49.3" width="15" height="116.7"/><text x="428.6" y="46.3" text-anchor="middle" style="font-size:7.5px">11,5</text><text class="mu" x="514.8" y="183" text-anchor="middle">2025–26</text><rect class="bar k0" x="489.2" y="30.0" width="15" height="136.0"/><text x="496.8" y="27.0" text-anchor="middle" style="font-size:7.5px">13,4</text><rect class="bar k2" x="507.2" y="39.9" width="15" height="126.1"/><text x="514.8" y="36.9" text-anchor="middle" style="font-size:7.5px">12,4</text><rect class="bar k1" x="525.2" y="67.3" width="15" height="98.7"/><text x="532.8" y="64.3" text-anchor="middle" style="font-size:7.5px">9,7</text><text class="mu" x="618.9" y="183" text-anchor="middle">2026–27</text><rect class="bar k0" x="593.4" y="27.1" width="15" height="138.9"/><text x="600.9" y="24.1" text-anchor="middle" style="font-size:7.5px">13,7</text></svg>
+<div class="lgd"><span><i class="sw k0"></i>BE · estimativa orçamentária</span><span><i class="sw k2"></i>RE · estimativa revisada</span><span><i class="sw k1"></i>Executado (2025–26: acumulado até 31 jan. 2026)</span></div>
+<div class="src">Valores em crore de rúpias (₹), exibidos em milhares de crore. Campos ausentes = série não apresentada, não ausência de despesa. Em 2026–27, a dotação aprovada (₹ 13.705,63 cr) ficou abaixo do pedido do Departamento (₹ 15.604,80 cr).</div>
+<div class="rule s"></div>
+<table class="tb s"><thead><tr><th>Exercício</th><th>RE vs BE</th><th>Executado / RE</th></tr></thead><tbody>
+<tr><td>2023–24</td><td class="n">-11,7%</td><td class="n">96,9%</td></tr>
+<tr><td>2024–25</td><td class="n">-10,1%</td><td class="n">98,2%</td></tr>
+<tr><td>2025–26 (até jan.)</td><td class="n">-7,2%</td><td class="n">78,2%</td></tr>
+</tbody></table>
+<div class="src">Razões calculadas a partir da série acima. O dado de 2025–26 é parcial e não deve ser lido como resultado anual.</div>
+<div class="rule s"></div>
+<div class="kg c3"><div class="kp "><b>US$ 618,5<small>mi</small></b><span>investimento privado acumulado até mar./2026</span></div><div class="kp "><b>400+</b><span>startups espaciais ativas</span></div><div class="kp "><b>₹ 1.000<small>cr</small></b><span>fundo de capital de risco; mais ₹ 500 cr no Technology Adoption Fund</span></div></div>
+<div class="rule s"></div>
+<div class="label">Resultados demonstrados e em curso</div>
+<div class="g3" style="gap:6px 16px">
+<div class="card"><small>2023</small><div class="h3">Chandrayaan-3</div>Pouso lunar controlado em 23 ago.</div>
+<div class="card"><small>2024–25</small><div class="h3">SpaDeX</div>Acoplamento autônomo em órbita.</div>
+<div class="card"><small>2025</small><div class="h3">NISAR</div>Radar ISRO–NASA lançado por GSLV.</div>
+<div class="card"><small>18 jul. 2026</small><div class="h3">Vikram-1</div>Primeiro orbital privado (Skyroot).</div>
+<div class="card br"><small>Em desenvolvimento</small><div class="h3">Gaganyaan</div>Voo tripulado em qualificação.</div>
+<div class="card br"><small>Parcial</small><div class="h3">NavIC</div>Sem número mínimo de satélites para serviço autônomo (jul./2026).</div>
+</div>
+<div class="label mt14">Matriz de capacidades · Índia</div><div class="cs"><div class="hd">Acesso</div><div class="hd">Sistemas</div><div class="hd">Obs. Terra</div><div class="hd">Telecom.</div><div class="hd">PNT</div><div class="hd">Solo</div><div class="hd">Ciência</div><div class="hd">Sit. esp.</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m C">C</div><div class="m P">P</div><div class="m C">C</div><div class="m P">P</div><div class="m P">P</div></div>
+<div class="src">Fontes: documentos orçamentários do governo da Índia; 410º relatório da Comissão Parlamentar; relatório §2.11.5–2.11.7.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Índia · Ficha</span><span>26</span></div>
+</div>
+</book-page>
+
+        <!-- Página 27: Coreia · Ficha -->
+<book-page data-label="Coreia · Ficha">
+<div class="pg">
+<div class="kicker">Ficha · Coreia do Sul</div>
+<h2 class="h2">Financiamento e estrutura institucional da Coreia do Sul</h2>
+<p class="dek">Em três exercícios o orçamento da KASA vai de KRW 760 bi a 1,12 tri; a proposta para 2027 prevê salto de 47%.</p>
+
+<div class="row" style="gap:28px">
+<div><div class="label mt">KASA · orçamento, KRW bilhões</div>
+<div class="vb" style="height:130px"><div class="vb-c"><div class="vb-bar"><i class="" style="height:46.1%"><b>759,8</b></i></div><span class="vb-x">2024</span></div><div class="vb-c"><div class="vb-bar"><i class="" style="height:58.5%"><b>964,9</b></i></div><span class="vb-x">2025</span></div><div class="vb-c"><div class="vb-bar"><i class="" style="height:67.9%"><b>1.120,1</b></i></div><span class="vb-x">2026</span></div><div class="vb-c"><div class="vb-bar"><i class="h" style="height:100.0%"><b>1.649,1</b></i></div><span class="vb-x">2027</span></div></div>
+<div class="src">2025: +27,0% · 2026: +16,1% · proposta 2027: +47,2% sobre 2026 (cálculo próprio). A proposta de set./2026 não é orçamento aprovado.</div></div>
+<div><div class="label mt">Escopos do mesmo ano (2025)</div>
+<div class="hb" style="--lw:150px;--vw:52px"><div class="hb-row"><span>KASA, aprovado</span><div class="hb-t"><i class="f" style="width:94.3%"></i></div><span class="hb-v">964,9</span></div><div class="hb-row"><span>Invest. nacional (ministérios)</span><div class="hb-t"><i class="k2" style="width:97.8%"></i></div><span class="hb-v">1.000,8</span></div><div class="hb-row"><span>Civil institucional · OCDE</span><div class="hb-t"><i class="k3" style="width:100.0%"></i></div><span class="hb-v">1.023,0</span></div></div>
+<div class="src">Três métodos, três números. Não são orçamentos concorrentes.</div></div>
+</div>
+<div class="rule s"></div>
+<div class="label">Seis eixos prioritários da KASA em 2026 · KRW bilhões</div>
+<div class="hb" style="--lw:215px;--vw:48px"><div class="hb-row"><span>Transporte espacial e novas tec.</span><div class="hb-t"><i class="f" style="width:100.0%"></i></div><span class="hb-v">266,2</span></div><div class="hb-row"><span>Formação e diplomacia espacial</span><div class="hb-t"><i class="" style="width:96.1%"></i></div><span class="hb-v">255,9</span></div><div class="hb-row"><span>Comunicações, navegação, obs.</span><div class="hb-t"><i class="" style="width:88.7%"></i></div><span class="hb-v">236,2</span></div><div class="hb-row"><span>Ecossistema industrial privado</span><div class="hb-t"><i class="" style="width:65.3%"></i></div><span class="hb-v">173,8</span></div><div class="hb-row"><span>Exploração espacial futura</span><div class="hb-t"><i class="" style="width:36.4%"></i></div><span class="hb-v">96,8</span></div><div class="hb-row"><span>Aeronáutica e cadeia de suprimentos</span><div class="hb-t"><i class="" style="width:19.2%"></i></div><span class="hb-v">51,1</span></div></div>
+<div class="src">Soma dos eixos: KRW 1.080 bi, contra orçamento total de KRW 1.120,1 bi. Não é discriminação exaustiva.</div>
+<div class="rule s"></div>
+<div class="row" style="gap:28px">
+<div><div class="label">Produção científica, 2024 · Coreia vs. média da OCDE</div>
+<div class="hb" style="--lw:200px;--vw:40px"><div class="hb-row"><span>Publicações / 100 mil hab. · Coreia</span><div class="hb-t"><i class="f" style="width:100.0%"></i></div><span class="hb-v">2,7</span></div><div class="hb-row"><span>Publicações / 100 mil hab. · OCDE</span><div class="hb-t"><i class="k3" style="width:77.8%"></i></div><span class="hb-v">2,1</span></div></div><div class="mt8"><div class="hb" style="--lw:200px;--vw:40px"><div class="hb-row"><span>Top 10% citadas · Coreia</span><div class="hb-t"><i class="f" style="width:45.8%"></i></div><span class="hb-v">5,5%</span></div><div class="hb-row"><span>Top 10% citadas · OCDE</span><div class="hb-t"><i class="k3" style="width:100.0%"></i></div><span class="hb-v">12%</span></div></div></div></div>
+<div><div class="label">Lançador Nuri · até out./2026</div>
+<div class="dots" style="margin-top:6px"><i class="x"></i><i></i><i></i><i></i><i></i><span class="note" style="margin-left:8px">○ sem inserção orbital · ● inserção orbital</span></div>
+<p class="note mt8">Cinco voos, quatro com inserção orbital (§2.9.9). Produção transferida à Hanwha Aerospace em 2025.</p></div>
+</div>
+<div class="rule s"></div>
+<div class="kg c4"><div class="kp "><b>64</b><span>satélites em órbita (jun./2026); 38% privados</span></div><div class="kp "><b>11.147</b><span>pessoas na força de trabalho espacial (2024)</span></div><div class="kp "><b>4.356,8<small>KRW bi</small></b><span>receitas comerciais do setor (2024)</span></div><div class="kp "><b>7,1<small>%</small></b><span>das aplicações mundiais de patentes espaciais (2020–23)</span></div></div>
+<div class="label mt14">Matriz de capacidades · Coreia do Sul</div><div class="cs"><div class="hd">Acesso</div><div class="hd">Sistemas</div><div class="hd">Obs. Terra</div><div class="hd">Telecom.</div><div class="hd">PNT</div><div class="hd">Solo</div><div class="hd">Ciência</div><div class="hd">Sit. esp.</div><div class="m P">P</div><div class="m P">P</div><div class="m P">P</div><div class="m P">P</div><div class="m D">D</div><div class="m P">P</div><div class="m P">P</div><div class="m P">P</div></div>
+<div class="caveat mt"><b>Ressalva</b>O KASS complementa o GPS e não é sistema independente; o KPS tem primeiro satélite previsto para 2029 e constelação completa até 2035. Satélites lançados desde 2019: 63 — indicador de atividade, não de produção nacional integral.</div>
+<div class="src">Fontes: KASA; OCDE; planos anuais de implementação; relatório §2.9.7–2.9.9.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Coreia · Ficha</span><span>27</span></div>
+</div>
+</book-page>
+
+        <!-- Página 28: Canadá · Ficha -->
+<book-page data-label="Canadá · Ficha">
+<div class="pg">
+<div class="kicker">Ficha · Canadá</div>
+<h2 class="h2">Financiamento e estrutura do setor espacial canadense</h2>
+<p class="dek">O Canadá combina cooperação internacional (ISS, ESA, Artemis) com um setor de CAD 5 bi em que 69% da receita é satélite de comunicação.</p>
+
+<div class="label mt">Agência Espacial Canadense · gasto total, CAD milhões</div>
+<div class="vb" style="height:150px"><div class="vb-c"><div class="vb-bar"><i class="" style="height:33.1%"><b>450,7</b></i></div><span class="vb-x">23–24</span></div><div class="vb-c"><div class="vb-bar"><i class="" style="height:46.6%"><b>634,7</b></i></div><span class="vb-x">24–25</span></div><div class="vb-c"><div class="vb-bar"><i class="f" style="height:100.0%"><b>1.361,5</b></i></div><span class="vb-x">25–26</span></div><div class="vb-c"><div class="vb-bar"><i class="h" style="height:67.1%"><b>913,9</b></i></div><span class="vb-x">26–27</span></div><div class="vb-c"><div class="vb-bar"><i class="h" style="height:49.0%"><b>666,8</b></i></div><span class="vb-x">27–28</span></div><div class="vb-c"><div class="vb-bar"><i class="h" style="height:35.0%"><b>475,9</b></i></div><span class="vb-x">28–29</span></div></div>
+<div class="lgd"><span><i class="sw k0"></i>Efetiva (até 2024–25)</span><span><i class="sw" style="--c:var(--flame)"></i>Previsão 2025–26</span><span><i class="sw" style="--c:var(--flame);opacity:.5"></i>Planejada</span></div>
+<div class="src">Inclui “Canada in Space” (371,4 → 1.305,4 → 422,0) e serviços internos (≈ 54–85). O pico de 2025–26 reflete compromissos de 2023 (CAD ~2,5 bi); a série planejada cai em seguida.</div>
+<div class="rule s"></div>
+<div class="row" style="gap:26px">
+<div><div class="label">Receita do setor por atividade</div>
+<div style="display:flex;gap:12px;align-items:center"><svg class="ch" viewBox="0 0 100 100" width="118" height="118" style="width:118px;flex:none" role="img"><circle class="seg k0" cx="50" cy="50" r="40" stroke-width="26" stroke-dasharray="173.02 78.31" stroke-dashoffset="0.00" transform="rotate(-90 50 50)"/><circle class="seg k1" cx="50" cy="50" r="40" stroke-width="26" stroke-dasharray="34.79 216.54" stroke-dashoffset="-173.42" transform="rotate(-90 50 50)"/><circle class="seg k2" cx="50" cy="50" r="40" stroke-width="26" stroke-dasharray="17.19 234.13" stroke-dashoffset="-208.60" transform="rotate(-90 50 50)"/><circle class="seg k3" cx="50" cy="50" r="40" stroke-width="26" stroke-dasharray="17.19 234.13" stroke-dashoffset="-226.19" transform="rotate(-90 50 50)"/><circle class="seg k4" cx="50" cy="50" r="40" stroke-width="26" stroke-dasharray="4.63 246.70" stroke-dashoffset="-243.79" transform="rotate(-90 50 50)"/><circle class="seg k5" cx="50" cy="50" r="40" stroke-width="26" stroke-dasharray="2.11 249.21" stroke-dashoffset="-248.81" transform="rotate(-90 50 50)"/></svg></div>
+<div class="lgd"><span><i class="sw k0"></i>Comunicações por satélite · 69%</span><span><i class="sw k1"></i>Navegação · 14%</span><span><i class="sw k2"></i>Observação da Terra · 7%</span><span><i class="sw k3"></i>Exploração espacial · 7%</span><span><i class="sw k4"></i>Ciência espacial · 2%</span><span><i class="sw k5"></i>Outras · 1%</span></div></div>
+<div style="flex:1.2"><div class="label">Compromissos plurianuais · CAD milhões</div><div class="hb" style="--lw:215px;--vw:48px"><div class="hb-row"><span>Participação na ISS · 14 anos</span><div class="hb-t"><i class="" style="width:100.0%"></i></div><span class="hb-v">1.100</span></div><div class="hb-row"><span>RADARSAT+ · 15 anos</span><div class="hb-t"><i class="" style="width:92.0%"></i></div><span class="hb-v">1.012</span></div><div class="hb-row"><span>Spaceport Nova Scotia · 10 anos</span><div class="hb-t"><i class="" style="width:18.2%"></i></div><span class="hb-v">200</span></div><div class="hb-row"><span>Launch the North</span><div class="hb-t"><i class="" style="width:9.5%"></i></div><span class="hb-v">105</span></div><div class="hb-row"><span>Atlantic Spaceport · 10 anos</span><div class="hb-t"><i class="" style="width:1.8%"></i></div><span class="hb-v">20</span></div></div>
+<div class="src">Além disso, EUR 407,71 mi à ESA (2025). Moedas distintas: não somar.</div></div>
+</div>
+<div class="rule s"></div>
+<div class="kg c3"><div class="kp "><b>CAD 5,0<small>bi</small></b><span>faturamento anual (2024)</span></div><div class="kp "><b>CAD 3,8<small>bi</small></b><span>contribuição ao PIB</span></div><div class="kp "><b>CAD 2,2<small>bi</small></b><span>exportações</span></div><div class="kp "><b>14.622</b><span>empregos diretos; 200+ organizações</span></div><div class="kp "><b>72<small>%</small></b><span>de profissionais STEM</span></div><div class="kp "><b>41<small>%</small></b><span>engenheiros e cientistas</span></div></div>
+<div class="label mt14">Matriz de capacidades · Canadá</div><div class="cs"><div class="hd">Acesso</div><div class="hd">Sistemas</div><div class="hd">Obs. Terra</div><div class="hd">Telecom.</div><div class="hd">PNT</div><div class="hd">Solo</div><div class="hd">Ciência</div><div class="hd">Sit. esp.</div><div class="m I">I</div><div class="m P">P</div><div class="m C">C</div><div class="m P">P</div><div class="m I">I</div><div class="m C">C</div><div class="m P">P</div><div class="m P">P</div></div>
+<div class="caveat mt"><b>Ressalva</b>Dois terços da receita vêm de comunicações por satélite, o que limita a leitura do domínio industrial <em>upstream</em>. Espaçoportos anunciados ainda não são capacidade operacional de lançamento.</div>
+<div class="src">Fontes: CSA, Planos Departamentais; relatório §2.8.7–2.8.8.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Canadá · Ficha</span><span>28</span></div>
+</div>
+</book-page>
+
+        <!-- Página 29: Austrália · Ficha -->
+<book-page data-label="Austrália · Ficha">
+<div class="pg">
+<div class="kicker">Ficha · Austrália</div>
+<h2 class="h2">Investimentos e prioridades espaciais da Austrália</h2>
+<p class="dek">A missão nacional de observação da Terra (A$ 1,16 bi, até 2038–39) é, de longe, o maior compromisso anunciado; os demais programas somam centenas de milhões.</p>
+
+<div class="label mt">Programas e iniciativas anunciados · A$ milhões</div>
+<div class="hb" style="--lw:205px;--vw:44px"><div class="hb-row"><span>Missão Nacional de Obs. da Terra</span><div class="hb-t"><i class="h" style="width:100.0%"></i></div><span class="hb-v">1.160</span></div><div class="hb-row"><span>Moon to Mars</span><div class="hb-t"><i class="" style="width:12.9%"></i></div><span class="hb-v">150</span></div><div class="hb-row"><span>Infraestrutura de lançamento</span><div class="hb-t"><i class="" style="width:5.7%"></i></div><span class="hb-v">65,7</span></div><div class="hb-row"><span>Cooperação com a Índia</span><div class="hb-t"><i class="" style="width:2.2%"></i></div><span class="hb-v">25,2</span></div><div class="hb-row"><span>Space Infrastructure Fund</span><div class="hb-t"><i class="" style="width:1.7%"></i></div><span class="hb-v">19,5</span></div><div class="hb-row"><span>Intl. Space Investment</span><div class="hb-t"><i class="" style="width:1.3%"></i></div><span class="hb-v">15,0</span></div><div class="hb-row"><span>Reforma regulatória</span><div class="hb-t"><i class="" style="width:1.0%"></i></div><span class="hb-v">12,1</span></div><div class="hb-row"><span>Atualização estratégica</span><div class="hb-t"><i class="" style="width:0.8%"></i></div><span class="hb-v">9,5</span></div><div class="hb-row"><span>ISI · extensão 2022–23</span><div class="hb-t"><i class="" style="width:0.3%"></i></div><span class="hb-v">3,0</span></div></div>
+<div class="src">Hachurado: horizonte até 2038–2039 (inclui mais A$ 38,5 mi anuais recorrentes à parte). Infraestrutura de lançamento e reforma: cinco anos desde 2021–22. Valores <b>anunciados</b>, não execução.</div>
+<div class="rule s"></div>
+<div class="kg c4"><div class="kp "><b>~620</b><span>empresas espaciais (2024)</span></div><div class="kp "><b>17 mil</b><span>trabalhadores</span></div><div class="kp "><b>A$ 289<small>mi</small></b><span>investimento privado em 2024</span></div><div class="kp br"><b>A$ 12<small>bi</small></b><span>meta 2030 (base A$ 3,9 bi em 2018) e 20 mil empregos adicionais (base 10 mil)</span></div></div>
+<div class="rule s"></div>
+<div class="label">Cinco áreas de foco da Statement on Space (2026) e sua relação com as prioridades de 2019</div>
+<table class="tb s"><thead><tr><th>Área</th><th>Escopo</th><th>Continuidade</th></tr></thead><tbody>
+<tr><td>Serviços espaciais confiáveis</td><td>PNT, comunicações, observação da Terra, monitoramento espacial.</td><td>Direta</td></tr>
+<tr><td>Ecossistema de voo espacial</td><td>Lançamento, retorno e segmento de solo.</td><td>Ampliação de “acesso ao espaço”</td></tr>
+<tr><td>Plataformas espaciais</td><td>Satélites e constelações em diferentes órbitas.</td><td>Consolidação</td></tr>
+<tr><td>Ecossistema de microgravidade</td><td>Fabricação em órbita e biotecnologias.</td><td>Expansão para novas oportunidades</td></tr>
+<tr><td>Tecnologias de exploração</td><td>Robótica, operações remotas, exploração lunar.</td><td>Continuidade, mais voltada à exploração</td></tr>
+</tbody></table>
+<div class="label mt14">Matriz de capacidades · Austrália</div><div class="cs"><div class="hd">Acesso</div><div class="hd">Sistemas</div><div class="hd">Obs. Terra</div><div class="hd">Telecom.</div><div class="hd">PNT</div><div class="hd">Solo</div><div class="hd">Ciência</div><div class="hd">Sit. esp.</div><div class="m D">D</div><div class="m P">P</div><div class="m P">P</div><div class="m P">P</div><div class="m I">I</div><div class="m P">P</div><div class="m P">P</div><div class="m P">P</div></div>
+<div class="caveat mt"><b>Ressalva</b>Satélites e acesso ao espaço estão em desenvolvimento: a missão nacional de observação da Terra e a infraestrutura de lançamento ainda precisam de entregas verificadas. Navegação e cadeia de suprimentos são “não conclusivas”.</div>
+<div class="src">Fontes: Australian Space Agency; Department of Industry, Science and Resources; relatório §2.6.2–2.6.7.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Austrália · Ficha</span><span>29</span></div>
+</div>
+</book-page>
+
+        <!-- Página 30: Israel · Ficha -->
+<book-page data-label="Israel · Ficha">
+<div class="pg dark">
+<div class="kicker">Ficha · Israel</div>
+<h2 class="h2">Capacidades espaciais e financiamento civil de Israel</h2>
+<p class="dek">O ecossistema articula defesa, indústria e pesquisa civil. A distância entre o financiamento histórico e o recomendado explica parte da agenda de metas.</p>
+
+<div class="label mt">Orçamento civil da ISA · NIS milhões por ano</div>
+<div class="hb" style="--lw:250px;--vw:52px"><div class="hb-row"><span>Histórico reportado · 2012–2018 (60–80)</span><div class="hb-t"><i class="k3" style="width:26.7%"></i></div><span class="hb-v">60–80</span></div><div class="hb-row"><span>Recomendado por comitês · 2010–2016</span><div class="hb-t"><i class="h" style="width:100.0%"></i></div><span class="hb-v">300</span></div></div>
+<div class="src">Valor recomendado é referência dos comitês, não dotação aprovada. O Controlador do Estado (2023) apontou insuficiência de recursos e lacunas de planejamento de longo prazo.</div>
+<div class="rule s"></div>
+<div class="label">Plano estratégico para a indústria espacial civil (2022) · linha de base → meta</div>
+<table class="tb s"><thead><tr><th>Indicador</th><th>Base</th><th>Meta</th><th>Fator</th></tr></thead><tbody><tr><td>Empresas espaciais</td><td class="n">60</td><td class="n">120</td><td class="n" style="color:var(--flame)">2,0×</td></tr><tr><td>Trabalhadores no setor</td><td class="n">2.500</td><td class="n">10.000</td><td class="n" style="color:var(--flame)">4,0×</td></tr><tr><td>Vendas anuais (US$ bi)</td><td class="n">1</td><td class="n">4</td><td class="n" style="color:var(--flame)">4,0×</td></tr><tr><td>Pesquisadores na academia</td><td class="n">120</td><td class="n">160</td><td class="n" style="color:var(--flame)">1,3×</td></tr><tr><td>Estudantes com prática</td><td class="n">200</td><td class="n">4.000</td><td class="n" style="color:var(--flame)">20×</td></tr></tbody></table>
+<div class="src">Custo estimado do plano: NIS 600 mi (mai./2022) e NIS 650 mi (set./2022), em cinco anos; execução e desembolsos não consolidados.</div>
+<div class="rule s"></div>
+<div class="kg c3"><div class="kp "><b>US$ ~200<small>mi</small></b><span>investidos no satélite Dror 1 desde 2018 — projeto específico, não orçamento da ISA</span></div><div class="kp "><b>NIS 29,5<small>mi</small></b><span>no computador de bordo do Dror 1 (2017–2022)</span></div><div class="kp "><b>NIS 6 → 93<small>bi</small></b><span>contribuição econômica em 2023 e projeção para 2050</span></div></div>
+<div class="rule s"></div>
+<div class="label">Linha do tempo</div>
+<div class="tl" style="margin-top:6px">
+<div class="tl-i"><span class="tl-y">1983 · 1988</span><div class="tl-t">ISA criada; Ofek-1 lançado pelo Shavit: lançamento orbital independente.</div></div>
+<div class="tl-i"><span class="tl-y">2019</span><div class="tl-t">Beresheet chega à órbita lunar, sem pouso bem-sucedido: missão privada.</div></div>
+<div class="tl-i hot"><span class="tl-y">2025</span><div class="tl-t">Ofek 19 e Dror 1; acordo ISA–NASA 2025–2035.</div></div>
+</div>
+<div class="label mt14">Matriz de capacidades · Israel</div><div class="cs"><div class="hd">Acesso</div><div class="hd">Sistemas</div><div class="hd">Obs. Terra</div><div class="hd">Telecom.</div><div class="hd">PNT</div><div class="hd">Solo</div><div class="hd">Ciência</div><div class="hd">Sit. esp.</div><div class="m P">P</div><div class="m C">C</div><div class="m C">C</div><div class="m P">P</div><div class="m I">I</div><div class="m C">C</div><div class="m P">P</div><div class="m C">C</div></div>
+<div class="caveat mt"><b>Ressalva</b>Navegação é “não conclusiva”: as fontes não identificam sistema nacional independente. Não há inventário público completo da origem de componentes e tecnologias críticas.</div>
+<div class="src">Fontes: Controlador do Estado de Israel; KPMG Israel via Knesset; relatório §2.7.2–2.7.7.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Israel · Ficha</span><span>30</span></div>
+</div>
+</book-page>
+
+        <!-- Página 31: Orçamentos -->
+        <book-page data-label="Orçamentos">
+            <div class="pg dark">
+                <div class="kicker">Por que não há ranking de gastos</div>
+                <h2 class="h2">Comparabilidade dos orçamentos espaciais</h2>
+                <p class="dek">Cada linha mede uma coisa diferente. Somá-las ou ordená-las seria um erro de método.</p>
+                <div class="mt">
+                    <table class="tb">
+                        <thead>
+                            <tr><th>País</th><th>O que o número mede</th><th>Valor</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Brasil</td><td>Dotação atualizada da AEB, 2025</td><td class="n">R$ 122,6 mi</td></tr>
+                            <tr><td>Estados Unidos</td><td>NASA, autoridade orçamentária 2026</td><td class="n">US$ 28,448 bi</td></tr>
+                            <tr><td>Rússia</td><td>Programa estatal “Atividades Espaciais”, 2026</td><td class="n">RUB 376,87 bi</td></tr>
+                            <tr><td>Coreia do Sul</td><td>Orçamento da KASA, 2025</td><td class="n">KRW 964,9 bi</td></tr>
+                            <tr><td>Japão</td><td>Space Strategy Fund (não o orçamento total)</td><td class="n">JPY 200 bi</td></tr>
+                            <tr><td>Austrália</td><td>Geoscience Australia / PNT (recorte)</td><td class="n">A$ 224,9 mi</td></tr>
+                            <tr><td>Canadá</td><td>Compromissos anunciados (2023)</td><td class="n">CAD 2,5 bi</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="rule"></div>
+                <div class="label">Série da AEB (R$ milhões) — apenas para leitura temporal, não para ranking</div>
+                <div class="body" style="margin-top:8px">2022: 116,1 · 2023: 159,7 · 2024: 135,6 · 2025: 122,6 · 2026 (LOA): 139,5</div>
+                <div class="pull" style="margin-top:14px">Um número só vira <em>comparação</em> depois de moeda, ano fiscal, deflator, câmbio e escopo estarem fixados.</div>
+                <div class="src">Fontes: Relatórios de Gestão da AEB; LOA 2026; documentos oficiais dos demais países. Escopos distintos (agência, programa federal, fundo ou anúncio). O Apêndice B (conversão) permanece pendente.</div>
+                <div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Orçamentos</span><span>31</span></div>
+            </div>
+        </book-page>
+
+        <!-- Página 32: Autonomia -->
+        <book-page data-label="Autonomia">
+            <div class="pg">
+                <div class="kicker">Capítulo 4</div>
+                <h2 class="h2">Dependências tecnológicas e vulnerabilidades</h2>
+                <p class="dek">Origem estrangeira, sozinha, não define dependência. Contam criticidade, alternativas e impacto de uma interrupção.</p>
+                <div class="g3 mt">
+                    <div class="card"><div class="h3">Administrável</div>Há alternativas comerciais, acordos estáveis ou substituição possível.</div>
+                    <div class="card br"><div class="h3">Crítica</div>Substituir é difícil, demorado ou tecnicamente restrito.</div>
+                    <div class="card"><div class="h3">Não determinada</div>Faltam dados sobre origem e grau de controle.</div>
+                </div>
+                <div class="rule"></div>
+                <div class="label">Seis dependências a investigar</div>
+                <table class="tb">
+                    <thead>
+                        <tr><th>Domínio</th><th>Onde olhar</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Lançadores</td><td>Motores, propelentes, navegação, componentes de alta complexidade</td></tr>
+                        <tr><td>Satélites</td><td>Sensores, eletrônicos, materiais, subsistemas críticos</td></tr>
+                        <tr><td>Telecomunicações</td><td>Cargas úteis, radiofrequência, infraestrutura</td></tr>
+                        <tr><td>Navegação e PNT</td><td>Sinais, serviços e tecnologias de sistemas estrangeiros</td></tr>
+                        <tr><td>Segmento de solo</td><td>Equipamentos, software, serviços de operação</td></tr>
+                        <tr><td>Dados e aplicações</td><td>Licenças, acordos de acesso, plataformas</td></tr>
+                    </tbody>
+                </table>
+                <div class="src">Fonte: Tabela 4.5. Autonomia é avaliada em cinco dimensões: projeto, fabricação, integração, operação e cadeia de suprimentos.</div>
+                <div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Autonomia</span><span>32</span></div>
+            </div>
+        </book-page>
+
+        <!-- Página 33: Cadeia de suprimentos -->
+<book-page data-label="Cadeia de suprimentos">
+<div class="pg">
+<div class="kicker">Capítulo 4 · Autonomia</div>
+<h2 class="h2">Cadeias de suprimentos e autonomia tecnológica</h2>
+<p class="dek">A dimensão de autonomia mais difícil de documentar é também a que separa operar de dominar.</p>
+
+<div class="label mt">Avaliação da cadeia de suprimentos · 10 países</div>
+<div class="stk "><div class="k0" style="flex:50.00">Parcial · 5</div><div class="k3" style="flex:30.00">Não concl. · 3</div><div class="k1" style="flex:20.00">Ressalvas · 2</div></div>
+<div class="lgd"><span><i class="sw k0"></i>Parcial: capacidade ampla, independência não comprovada</span><span><i class="sw k3"></i>Não conclusiva: fontes insuficientes</span><span><i class="sw k1"></i>Rússia e Brasil: dependências ou vulnerabilidades documentadas</span></div>
+<div class="mt12"><table class="tb s"><thead><tr><th>País</th><th>Avaliação</th><th>O que o relatório registra</th></tr></thead><tbody><tr class=""><td>Estados Unidos</td><td><span class="chip br">Parcial</span></td><td>Fabrica e integra em grande escala; as fontes não comprovam independência integral em componentes, materiais e subsistemas.</td></tr><tr class=""><td>Japão</td><td><span class="chip br">Parcial</span></td><td>A própria estratégia tecnológica reconhece dependência de fornecedores estrangeiros e fixa autonomia da cadeia como prioridade.</td></tr><tr class=""><td>Coreia do Sul</td><td><span class="chip br">Parcial</span></td><td>Transferência tecnológica do Nuri e polos industriais; sem inventário público da origem de componentes críticos.</td></tr><tr class=""><td>Canadá</td><td><span class="chip br">Parcial</span></td><td>Empresas especializadas em robótica, radar e componentes; origem dos componentes críticos ainda por examinar por subsistema.</td></tr><tr class=""><td>Israel</td><td><span class="chip br">Parcial</span></td><td>Fabricação nacional de satélites e lançadores; sem inventário público de dependências.</td></tr><tr class=""><td>China</td><td><span class="chip ext">Não conclusiva</span></td><td>Documentação pública não permite mapear fornecedores externos, alternativas e capacidade de substituição.</td></tr><tr class=""><td>Índia</td><td><span class="chip ext">Não conclusiva</span></td><td>Iniciativas de transferência e desenvolvimento; fontes não comprovam domínio de todos os componentes e insumos.</td></tr><tr class=""><td>Austrália</td><td><span class="chip ext">Não conclusiva</span></td><td>Origem dos componentes críticos e participação de fornecedores nacionais ainda por identificar.</td></tr><tr class=""><td>Rússia</td><td><span class="chip f">Ressalvas documentadas</span></td><td>Dificuldades com eletrônica espacial, equipamentos e fornecedores (Luzin, pré-2024); Baikonur é arrendada.</td></tr><tr class="me"><td>Brasil</td><td><span class="chip f">Dependências persistentes</span></td><td>Componentes críticos e lançamento no exterior (Amazônia-1); fabricação estrangeira (SGDC).</td></tr></tbody></table></div>
+<div class="rule s"></div>
+<div class="pull" style="font-size:22px">Em nenhum dos dez casos as fontes públicas <em>comprovam independência integral</em> da cadeia de suprimentos.</div>
+<div class="g2 body mt8" style="gap:2px 24px">
+<p><b>Por que importa.</b> Operar e fabricar não bastam: autonomia depende de componentes, insumos e tecnologias sem alternativa nacional viável.</p>
+<p><b>Como avaliar.</b> Cinco dimensões: projeto, fabricação, integração, operação e cadeia de suprimentos.</p>
+</div>
+<div class="caveat mt"><b>Limite</b>“Não conclusiva” significa que faltam dados públicos, não que não haja capacidade. A comparação é qualitativa e baseada nos quadros de cada país; os rótulos do relatório (“Parcial”, “Parcialmente demonstrada”, “Não conclusiva”) foram agrupados aqui. O Brasil não tem rótulo equivalente: as dependências são descritas nas fichas.</div>
+<div class="src">Fonte: quadros de capacidades e autonomia de cada país (§2.5–2.14) e §4.1.3 do relatório.</div>
+<div class="folio"><span>Benchmarking · Políticas Espaciais</span><span>Cadeia de suprimentos</span><span>33</span></div>
+</div>
+</book-page>
+
+
+        <!-- Página 36: Contracapa -->
+        <book-page data-back-cover data-label="Contracapa">
+            <div class="pg dark">
+                <div class="grow"></div>
+                <div class="pull" style="font-size:38px">
+                Competências nacionais se transformam em capacidades espaciais sustentáveis com investimento contínuo, demanda previsível e desenvolvimento tecnológico.
+        </div>
+
+            </div>
+        </book-page>
+
+    </book-stage>
+
+    <script src="flipbook_stage.js"></script>
+    <script>
+    /* Ajuste automático: se o conteúdo de uma página passar da área útil
+       (acima do rodapé), reduz a escala do conteúdo até caber. */
+    (function () {
+        var PAGE_H = 1123, LIMIT = 1058;
+        function fit() {
+            document.querySelectorAll('book-page .pg').forEach(function (pg) {
+                var page = pg.closest('book-page');
+                var pr = page.getBoundingClientRect();
+                if (!pr.height) return;
+                var kids = Array.prototype.filter.call(pg.children, function (c) { return !c.classList.contains('folio'); });
+                kids.forEach(function (c) { c.style.zoom = ''; });
+                var s = pr.height / PAGE_H, top = Infinity, bottom = 0;
+                kids.forEach(function (c) {
+                    var r = c.getBoundingClientRect();
+                    if (!r.height) return;
+                    top = Math.min(top, (r.top - pr.top) / s);
+                    bottom = Math.max(bottom, (r.bottom - pr.top) / s);
+                });
+                if (bottom > LIMIT && isFinite(top)) {
+                    var z = Math.max(0.6, (LIMIT - top) / (bottom - top));
+                    kids.forEach(function (c) { c.style.zoom = z.toFixed(3); });
+                }
+            });
+        }
+        var t;
+        function schedule() { clearTimeout(t); t = setTimeout(fit, 60); }
+        window.addEventListener('load', function () {
+            (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { schedule(); setTimeout(fit, 800); setTimeout(fit, 2500); });
+        });
+        window.addEventListener('resize', schedule);
+    })();
+    </script>
+</body>
+</html>
