@@ -499,6 +499,11 @@
 
       const stage = document.createElement('div')
       stage.className = 'stage'
+      stage.setAttribute('role', 'region')
+      stage.setAttribute('aria-label', 'Área de leitura')
+
+      const frame = document.createElement('div')
+      frame.className = 'stage-frame'
 
       const canvas = document.createElement('div')
       canvas.className = 'canvas'
@@ -525,7 +530,8 @@
       const slot = document.createElement('slot')
       slot.style.display = 'none'
 
-      stage.appendChild(canvas)
+      frame.appendChild(canvas)
+      stage.appendChild(frame)
       this._shadow.appendChild(stage)
       this._shadow.appendChild(slot)
 
@@ -601,7 +607,7 @@
     this._shadow.appendChild(zoomControls)
 
     this._refs = {
-      stage, canvas, staticLeft, staticRight, sheets,
+      stage, frame, canvas, staticLeft, staticRight, sheets,
       tocBtn, tocPanel, controls,
 
       prev: controls.querySelector('.prev'),
@@ -638,9 +644,9 @@
       // Swipe handling
       let swipeStartX = null
       stage.addEventListener('touchstart', e => {
-        if (e.touches && e.touches.length === 1) {
-          swipeStartX = e.touches[0].clientX
-        }
+        swipeStartX = !stage.hasAttribute('tabindex') && e.touches.length === 1
+          ? e.touches[0].clientX
+          : null
       }, { passive: true })
       stage.addEventListener('touchend', e => {
         if (swipeStartX == null) return
@@ -826,7 +832,7 @@
       this._emitPrintStylesheet()
     }
 
-        _refit() {
+    _refit() {
       if (!this._refs) return
 
       const paper = this._paper()
@@ -858,13 +864,25 @@
     _applyZoom() {
       if (!this._refs) return
 
+      const { stage, frame, canvas } = this._refs
+      const centerX = (stage.scrollLeft + stage.clientWidth / 2) / Math.max(1, stage.scrollWidth)
+      const centerY = (stage.scrollTop + stage.clientHeight / 2) / Math.max(1, stage.scrollHeight)
+      const paper = this._paper()
       // Escala final = ajuste automático × zoom escolhido.
       const scale = this._fitScale * this._zoomFactor
 
-      this._refs.canvas.dataset.scale = String(scale)
-      this._refs.canvas.style.setProperty('--book-scale', String(scale))
+      frame.style.width = `${paper.w * (this._isClosed ? 1 : 2) * scale}px`
+      frame.style.height = `${paper.h * scale}px`
+      canvas.dataset.scale = String(scale)
+      canvas.style.setProperty('--book-scale', String(scale))
 
       this._applyClosedPose()
+
+      const { clientWidth, clientHeight, scrollWidth, scrollHeight } = stage
+      if (scrollWidth > clientWidth || scrollHeight > clientHeight) stage.tabIndex = 0
+      else stage.removeAttribute('tabindex')
+      stage.scrollLeft = centerX * scrollWidth - clientWidth / 2
+      stage.scrollTop = centerY * scrollHeight - clientHeight / 2
       this._updateZoomControls()
     }
 
@@ -1517,6 +1535,9 @@
 
     _onKey(e) {
       if (this._presenting && e.key === 'Escape') return
+      const stage = this._refs?.stage
+      if (stage?.tabIndex === 0 && e.composedPath()[0] === stage &&
+          /^(Arrow(Up|Down|Left|Right)|Page(Up|Down)|Home|End| )$/.test(e.key)) return
       const tgt = e.target
       if (tgt && (tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA' || tgt.isContentEditable)) return
       this._markInteracted()
