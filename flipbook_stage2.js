@@ -127,8 +127,8 @@
   // Resolve flipbook_stage.css via the script's own URL so it works under any base path.
   const _scriptSrc =
     (document.currentScript && document.currentScript.src) ||
-    new URL('flipbook_stage.js', location.href).href
-  const STYLESHEET_HREF = new URL('flipbook_stage.css', _scriptSrc).href
+    new URL('flipbook_stage2.js', location.href).href
+  const STYLESHEET_HREF = new URL('flipbook_stage2.css', _scriptSrc).href
 
   // Page breaks across shadow-DOM boundaries are unreliable in Chrome's
   // print engine; on beforeprint we clone each <book-page> into a
